@@ -1,19 +1,87 @@
-import Head from "next/head";
+'use client';
+
+import { useState, useRef, useEffect } from 'react';
+
 export default function HomePage() {
+  const [progress, setProgress] = useState(0);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const lastTimeRef = useRef(0);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    let animationId: number;
+
+    const updateProgress = () => {
+      if (video.duration) {
+        const currentTime = video.currentTime;
+        const progressPercent = (currentTime / video.duration) * 100;
+        
+        // Check if video looped (current time went backwards)
+        if (currentTime < lastTimeRef.current && lastTimeRef.current > video.duration * 0.9) {
+          setIsTransitioning(true);
+          setProgress(0);
+          // Re-enable transition after a brief moment
+          setTimeout(() => setIsTransitioning(false), 50);
+        } else {
+          setProgress(progressPercent);
+        }
+        
+        lastTimeRef.current = currentTime;
+      }
+      animationId = requestAnimationFrame(updateProgress);
+    };
+
+    updateProgress();
+
+    return () => {
+      if (animationId) {
+        cancelAnimationFrame(animationId);
+      }
+    };
+  }, []);
+
   return (
-    <main>
-      <Head>
-        <title>stepLy</title>
-      </Head>
-      <section className='bg-white'>
+      <section className='flex flex-col justify-center items-center bg-white mx-auto container'>
         <div>
-          <h1>stepLy</h1>
+          <h1 className='text-4xl font-bold tracking-tighter py-8'>stepLy</h1>
         </div>
-
-        <footer className='absolute bottom-2 text-gray-700'>
-
-        </footer>
+        <div className='flex flex-col items-center'>
+          <h4 className='text-lg antialiased font-medium tracking-tighter py-8'>
+            How to forget wifi?
+          </h4>
+        </div>
+        <div className="py-5 max-w-3xl max-h-[400px] w-full">
+          <video 
+            ref={videoRef}
+            autoPlay 
+            loop 
+            muted 
+            playsInline 
+            className='w-full h-full object-cover rounded-lg shadow-2xl shadow-gray-400/50'
+          >
+            {/* Fallback for browsers that don't support video playback */}
+            <source src="/videos/forgetwifi.mp4" type="video/mp4" />
+            <source src="/videos/forgetwifi.webm" type="video/webm" />
+            <p>Your browser doesn't support video playback.</p>
+          </video>
+          
+          {/* Simple Progress Slider */}
+          <div className="mt-6 relative">
+            <div className="w-full h-1 bg-gray-300 rounded-full">
+              <div 
+                className={`h-full bg-blue-500 rounded-full ${isTransitioning ? '' : 'transition-all duration-100'}`}
+                style={{ width: `${progress}%` }}
+              ></div>
+            </div>
+            <div 
+              className={`absolute top-1/2 transform -translate-y-1/2 w-3 h-3 bg-blue-500 rounded-full shadow-sm ${isTransitioning ? '' : 'transition-all duration-100'}`}
+              style={{ left: `${progress}%`, marginLeft: '-6px' }}
+            ></div>
+          </div>
+        </div>
       </section>
-    </main>
   );
 }
