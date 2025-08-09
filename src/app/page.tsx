@@ -48,6 +48,11 @@ export default function HomePage() {
         <div>
           <h1 className='text-4xl font-bold tracking-tighter py-8'>stepLy</h1>
         </div>
+        <div className='flex flex-col items-center'>
+          <h4 className='text-lg antialiased font-medium tracking-tighter py-8'>
+            How to forget wifi?
+          </h4>
+        </div>
         <div className="py-5 max-w-3xl max-h-[400px] w-full">
           <video 
             ref={videoRef}
