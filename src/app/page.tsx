@@ -1,19 +1,17 @@
-import Head from "next/head";
 export default function HomePage() {
   return (
-    <main>
-      <Head>
-        <title>stepLy</title>
-      </Head>
-      <section className='bg-white'>
+      <section className='flex flex-col justify-center items-center bg-white mx-auto container'>
         <div>
-          <h1>stepLy</h1>
+          <h1 className='text-4xl font-bold tracking-tighter py-8'>stepLy</h1>
         </div>
-
-        <footer className='absolute bottom-2 text-gray-700'>
-
-        </footer>
+        <div className="py-5 max-w-3xl max-h-[400px] w-full">
+          <video autoPlay loop muted playsInline className='w-full h-full object-cover rounded-lg shadow-2xl shadow-gray-400/50'>
+            {/* Fallback for browsers that don't support video */}
+            <source src="/videos/forgetwifi.mp4" type="video/mp4" />
+            <source src="/videos/forgetwifi.webm" type="video/webm" />
+            <p>Your browser doesn't support video playback.</p>
+          </video>
+        </div>
       </section>
-    </main>
   );
 }
