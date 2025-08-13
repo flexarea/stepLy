@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { RotateCcw } from 'lucide-react';
-
+import SearchVideo from '@/components/inputs/searchVideo';
 
 export default function HomePage() {
   const [progress, setProgress] = useState(0);
@@ -66,14 +66,15 @@ export default function HomePage() {
   return (
       <section className='flex flex-col justify-center items-center bg-white mx-auto container'>
         <div>
-          <h1 className='text-4xl font-bold tracking-tighter py-8'>stepLy</h1>
+          <h1 className='text-4xl font-bold tracking-tighter  bg-gradient-to-r from-blue-700 to-blue-500 bg-clip-text text-transparent py-8'>stepLy</h1>
         </div>
-        <div className='flex flex-col items-center'>
-          <h4 className='text-lg antialiased font-medium tracking-tighter py-2'>
-            How to forget wifi?
-          </h4>
+        <div className='w-full py-3'>
+          <SearchVideo />
         </div>
         <div className="py-3 max-w-3xl max-h-[400px] w-full">
+          <h4 className='text-lg antialiased font-medium tracking-tighter py-2 mb-3 text-center text-gray-600'>
+            How to forget wifi?
+          </h4>
           <video 
             ref={videoRef}
             autoPlay 
