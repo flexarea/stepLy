@@ -12,6 +12,19 @@ export default function HomePage() {
   const lastTimeRef = useRef(0);
   const shouldStopRef = useRef(false);
 
+  const restartVideo = () => {
+    const video = videoRef.current;
+    if (video) {
+      shouldStopRef.current = false;
+      setReplayCount(0);
+      setProgress(0);
+      setIsTransitioning(false);
+      video.currentTime = 0;
+      video.loop = true;
+      video.play();
+    }
+  };
+
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
@@ -103,7 +116,13 @@ export default function HomePage() {
             ></div>
           </div>
           <div className='flex items-center justify-center py-3'>
-            <RotateCcw className='w-4 h-4' />
+            <button 
+              onClick={restartVideo}
+              className="p-2 hover:bg-gray-100 rounded-full transition-colors duration-200"
+              title="Restart video"
+            >
+              <RotateCcw className='w-4 h-4' />
+            </button>
           </div>
         </div>
       </section>
