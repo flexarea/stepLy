@@ -29,8 +29,6 @@ export default function HomePage() {
     const video = videoRef.current;
     if (!video) return;
 
-    let animationId: number;
-
     const updateProgress = () => {
       if (shouldStopRef.current) {
         return;
@@ -64,15 +62,13 @@ export default function HomePage() {
         
         lastTimeRef.current = currentTime;
       }
-      animationId = requestAnimationFrame(updateProgress);
     };
 
-    updateProgress();
+    // Use setInterval for ~60fps (16ms interval) instead of requestAnimationFrame
+    const intervalId = setInterval(updateProgress, 16);
 
     return () => {
-      if (animationId) {
-        cancelAnimationFrame(animationId);
-      }
+      clearInterval(intervalId);
     };
   }, [replayCount]);
 
