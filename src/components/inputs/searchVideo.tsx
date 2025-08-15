@@ -14,7 +14,7 @@ export default function SearchJob() {
         <Input
           className='w-full text-left pl-10'
           type='search'
-          placeholder='search job'
+          placeholder='search tutorial'
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
         />
