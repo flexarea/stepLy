@@ -3,6 +3,11 @@
 import { useState, useRef, useEffect } from 'react';
 import { RotateCcw } from 'lucide-react';
 import SearchVideo from '@/components/inputs/searchVideo';
+import Stepper from '@/components/stepper';
+import AvatarMenu from '@/components/avatar-menu';
+import HelpMenu from '@/components/helper-menu';
+import FeedbackButton from '@/components/feedback-button';
+import HeaderMenu from '@/components/header-menu';
 
 export default function HomePage() {
   const [progress, setProgress] = useState(0);
@@ -74,9 +79,21 @@ export default function HomePage() {
 
   return (
       <section className='flex flex-col justify-center items-center bg-white mx-auto container'>
-        <div>
-          <h1 className='text-4xl font-bold tracking-tighter  bg-gradient-to-r from-blue-700 to-blue-500 bg-clip-text text-transparent py-8'>stepLy</h1>
+      <div className="w-full flex justify-between items-center py-8">
+        <div className="flex items-center">
+          <FeedbackButton />
         </div>
+
+        <div className="flex-1 flex justify-center">
+          <h1 className="text-4xl font-bold tracking-tighter bg-gradient-to-r from-blue-700 to-blue-500 bg-clip-text text-transparent">
+            stepLy
+          </h1>
+        </div>
+        <div className="flex items-center gap-3">
+          <HeaderMenu />
+          <AvatarMenu />
+        </div>
+      </div>
         <div className='w-full py-3'>
           <SearchVideo />
         </div>
@@ -84,6 +101,7 @@ export default function HomePage() {
           <h4 className='text-lg antialiased font-medium tracking-tighter py-2 mb-3 text-center text-gray-600'>
             How to forget wifi?
           </h4>
+          <Stepper />
           <video 
             ref={videoRef}
             autoPlay 
@@ -121,6 +139,7 @@ export default function HomePage() {
             </button>
           </div>
         </div>
+        <HelpMenu />
       </section>
   );
 }
