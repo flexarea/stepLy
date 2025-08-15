@@ -63,9 +63,11 @@ export default function RootLayout({
         <main className='flex-1 flex flex-col items-center bg-white'>
           {children}
         </main>
+        {/*
         <footer className='w-full py-4 text-center text-gray-700 bg-white'>
           <p className="text-sm">Copyright © 2025 stepLy. All rights reserved.</p>
         </footer>
+        */}
       </body>
     </html>
   );
