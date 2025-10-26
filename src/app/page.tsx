@@ -3,7 +3,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { RotateCcw } from 'lucide-react';
 import Header from '@/components/header';
-import Stepper from '@/components/stepper';
 import HelpMenu from '@/components/helper-menu';
 
 export default function HomePage() {
