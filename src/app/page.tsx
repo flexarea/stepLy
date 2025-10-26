@@ -5,21 +5,27 @@ import { RotateCcw } from 'lucide-react';
 import Header from '@/components/header';
 import HelpMenu from '@/components/helper-menu';
 
+const MAX_REPLAYS = 1;
+const LOOP_DETECTION_THRESHOLD = 0.1;
+const UPDATE_FPS = 30;
+const UPDATE_INTERVAL = 1000 / UPDATE_FPS;
+
 export default function HomePage() {
   const [progress, setProgress] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
-  const [replayCount, setReplayCount] = useState(0);
   const videoRef = useRef<HTMLVideoElement>(null);
   const lastTimeRef = useRef(0);
   const shouldStopRef = useRef(false);
+  const replayCountRef = useRef(0)
 
   const restartVideo = () => {
     const video = videoRef.current;
     if (video) {
       shouldStopRef.current = false;
-      setReplayCount(0);
+      replayCountRef.current = 0;
       setProgress(0);
       setIsTransitioning(false);
+      lastTimeRef.current = 0;
       video.currentTime = 0;
       video.loop = true;
       video.play();
@@ -30,48 +36,54 @@ export default function HomePage() {
     const video = videoRef.current;
     if (!video) return;
 
-    const updateProgress = () => {
-      if (shouldStopRef.current) {
-        return;
-      }
+    let rafId: number;
+    let lastUpdate = 0;
 
-      if (video.duration) {
-        const currentTime = video.currentTime;
-        const progressPercent = (currentTime / video.duration) * 100;
+    const updateProgress = (timestamp: number) => {
+      // Only update if not stopped
+      if (!shouldStopRef.current) {
+        /*Throttle updates to target FPS*/
+        if (timestamp - lastUpdate >= UPDATE_INTERVAL) {
+          if (video.duration) {
+            const currentTime = video.currentTime;
+            const progressPercent = (currentTime / video.duration) * 100;
 
-        // Check if video looped (current time went backwards or reset to near beginning)
-        if (currentTime < lastTimeRef.current && currentTime < video.duration * 0.1) {
-          const newReplayCount = replayCount + 1;
-          console.log(newReplayCount);
-          setReplayCount(newReplayCount);
+            /*check if video looped (current time went backward or reset to near beginning)*/
+            if (currentTime < lastTimeRef.current && currentTime < video.duration * LOOP_DETECTION_THRESHOLD) {
+              replayCountRef.current += 1;
+              const newReplayCount = replayCountRef.current;
 
-          if (newReplayCount >= 4) {
-            // Stop the video after 4 replays
-            video.pause();
-            video.loop = false;
-            shouldStopRef.current = true;
-            return;
+              /*Stop the video after MAX_REPLAYS*/
+              if (newReplayCount >= MAX_REPLAYS) {
+                video.pause();
+                video.loop = false;
+                shouldStopRef.current = true;
+              } else {
+                setIsTransitioning(true);
+                setProgress(0);
+                // Re-enable transition after a brief moment
+                setTimeout(() => setIsTransitioning(false), 100);
+              }
+            } else {
+              setProgress(progressPercent);
+            }
+
+            lastTimeRef.current = currentTime;
           }
-
-          setIsTransitioning(true);
-          setProgress(0);
-          // Re-enable transition after a brief moment
-          setTimeout(() => setIsTransitioning(false), 100);
-        } else {
-          setProgress(progressPercent);
+          lastUpdate = timestamp;
         }
-
-        lastTimeRef.current = currentTime;
       }
+
+      // Always continue the loop
+      rafId = requestAnimationFrame(updateProgress);
     };
 
-    // Use setInterval for ~60fps (16ms interval) instead of requestAnimationFrame
-    const intervalId = setInterval(updateProgress, 16);
+    rafId = requestAnimationFrame(updateProgress);
 
     return () => {
-      clearInterval(intervalId);
+      cancelAnimationFrame(rafId);
     };
-  }, [replayCount]);
+  }, []);
 
   return (
     <section className='flex flex-col justify-center items-center bg-white mx-auto container'>
