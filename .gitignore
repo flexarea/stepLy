@@ -48,3 +48,6 @@ sitemap-*.xml
 #bash script
 spbase_setup.sh
 
+
+#video
+/public/videos
