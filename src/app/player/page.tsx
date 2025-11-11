@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from 'react';
 import { RotateCcw } from 'lucide-react';
 import Header from '@/components/header';
 import HelpMenu from '@/components/helper-menu';
+import ControlBar from './components/controlBar';
 
 const MAX_REPLAYS = 1;
 const LOOP_DETECTION_THRESHOLD = 0.1;
@@ -121,13 +122,9 @@ export default function HomePage() {
           ></div>
         </div>
         <div className='flex items-center justify-center py-3'>
-          <button
-            onClick={restartVideo}
-            className="p-2 hover:bg-gray-100 rounded-full transition-colors duration-200"
-            title="Restart video"
-          >
-            <RotateCcw className='w-4 h-4' />
-          </button>
+          <ControlBar
+            onAction={restartVideo}
+          />
         </div>
       </div>
       <HelpMenu />
