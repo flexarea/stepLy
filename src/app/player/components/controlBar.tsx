@@ -1,19 +1,25 @@
 'use client'
 
-import { RotateCcw, Bookmark, Pause } from 'lucide-react';
+import { RotateCcw, Bookmark, Pause, Play } from 'lucide-react';
 
 type ControlBarProps = {
   onAction: () => void
+  handlePause: () => void
+  pauseFlag: boolean
 }
 
-const ControlBar = ({ onAction }: ControlBarProps) => {
+const ControlBar = ({ onAction, handlePause, pauseFlag }: ControlBarProps) => {
   return (
     <div className='flex justify-center w-full'>
       <button
         className="p-2 hover:bg-gray-100 rounded-full transition-colors duration-200"
         title="Pause video"
+        onClick={handlePause}
       >
-        <Pause className='w-4 h-4' />
+        {pauseFlag ?
+          <Play className='w-4 h-4' /> :
+          <Pause className='w-4 h-4' />
+        }
       </button>
       <button
         onClick={onAction}
