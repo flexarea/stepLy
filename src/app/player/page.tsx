@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from 'react';
 import { RotateCcw } from 'lucide-react';
 import Header from '@/components/header';
 import HelpMenu from '@/components/helper-menu';
+import ControlBar from './components/controlBar';
 
 const MAX_REPLAYS = 1;
 const LOOP_DETECTION_THRESHOLD = 0.1;
@@ -13,14 +14,34 @@ const UPDATE_INTERVAL = 1000 / UPDATE_FPS;
 export default function HomePage() {
   const [progress, setProgress] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [pauseFlag, setPauseFlag] = useState<boolean>(false)
   const videoRef = useRef<HTMLVideoElement>(null);
   const lastTimeRef = useRef(0);
   const shouldStopRef = useRef(false);
   const replayCountRef = useRef(0)
 
+  const pauseVideo = () => {
+    const video = videoRef.current;
+    if (video) {
+      if (video.paused) {
+        /*check if video is not completed*/
+        if (shouldStopRef.current) {
+          setPauseFlag(false);
+          restartVideo();
+          return;
+        }
+        video.play(); //resume video
+
+      } else {
+        video.pause(); //pause video
+      }
+      setPauseFlag(!pauseFlag); //  switch pause flag
+    }
+  }
   const restartVideo = () => {
     const video = videoRef.current;
     if (video) {
+      setPauseFlag(false);
       shouldStopRef.current = false;
       replayCountRef.current = 0;
       setProgress(0);
@@ -58,6 +79,7 @@ export default function HomePage() {
                 video.pause();
                 video.loop = false;
                 shouldStopRef.current = true;
+                setPauseFlag(true);
               } else {
                 setIsTransitioning(true);
                 setProgress(0);
@@ -121,13 +143,11 @@ export default function HomePage() {
           ></div>
         </div>
         <div className='flex items-center justify-center py-3'>
-          <button
-            onClick={restartVideo}
-            className="p-2 hover:bg-gray-100 rounded-full transition-colors duration-200"
-            title="Restart video"
-          >
-            <RotateCcw className='w-4 h-4' />
-          </button>
+          <ControlBar
+            onAction={restartVideo}
+            handlePause={pauseVideo}
+            pauseFlag={pauseFlag}
+          />
         </div>
       </div>
       <HelpMenu />
