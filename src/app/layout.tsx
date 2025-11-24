@@ -6,7 +6,7 @@ import '@/styles/globals.css';
 import '@/styles/colors.css';
 
 import { siteConfig } from '@/constant/config';
-import AvatarMenu from '@/components/avatar-menu';
+import Header from '@/components/header';
 
 // !STARTERCONF Change these default meta
 // !STARTERCONF Look at @/constant/config to change them
@@ -61,6 +61,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen flex flex-col">
         <main className='flex-1 flex flex-col items-center bg-white'>
+          <Header />
           {children}
         </main>
         {/*
