@@ -43,11 +43,6 @@ export default function HeaderMenu() {
     // Handle notification logic here
   }
 
-  const handleBookmarkClick = () => {
-    console.log("Bookmarks clicked")
-    // Handle bookmark logic here
-  }
-
   return (
     <div className="flex items-center gap-1">
       {/* Notification icon with tooltip */}
@@ -62,15 +57,6 @@ export default function HeaderMenu() {
         </button>
       </Tooltip>
 
-      {/* Bookmark icon with tooltip */}
-      <Tooltip text="Bookmarks">
-        <button
-          onClick={handleBookmarkClick}
-          className="p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-all"
-        >
-          <Bookmark size={18} />
-        </button>
-      </Tooltip>
     </div>
   )
 }
