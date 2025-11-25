@@ -1,4 +1,5 @@
 "use client"
+import Link from 'next/link'
 
 import FeedbackButton from './feedback-button'
 import HeaderMenu from './header-menu'
@@ -12,9 +13,13 @@ export default function Header() {
         <div className="flex items-center justify-between">
           {/* Left side: Feedback button and title */}
           <div className="flex items-center space-x-4">
-            <h1 className="text-2xl font-bold tracking-tight bg-gradient-to-r from-blue-700 to-blue-500 bg-clip-text text-transparent">
-              stepLy
-            </h1>
+            <Link
+              href={"/player"}
+            >
+              <h1 className="text-2xl font-bold tracking-tight bg-gradient-to-r from-blue-700 to-blue-500 bg-clip-text text-transparent">
+                stepLy
+              </h1>
+            </Link>
             <FeedbackButton />
           </div>
 

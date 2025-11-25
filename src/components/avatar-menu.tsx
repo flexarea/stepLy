@@ -2,10 +2,12 @@
 
 import { useState, useRef, useEffect } from "react"
 import { User, Bookmark, Settings, LogOut } from "lucide-react"
+import Link from "next/link"
 
 export default function AvatarMenu() {
   const [isOpen, setIsOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
+
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -19,8 +21,8 @@ export default function AvatarMenu() {
   }, [])
 
   const menuItems = [
-    { icon: Bookmark, label: "Bookmarks", onClick: () => console.log("Bookmarks clicked") },
-    { icon: Settings, label: "Settings", onClick: () => console.log("Settings clicked") },
+    { icon: Bookmark, label: "Bookmarks", href: "/bookmark" },
+    { icon: Settings, label: "Setting", href: "/settings" },
     { icon: LogOut, label: "Sign Out", onClick: () => console.log("Sign out clicked") },
   ]
 
@@ -39,11 +41,24 @@ export default function AvatarMenu() {
         <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50 animate-in fade-in-0 zoom-in-95 duration-200">
           {menuItems.map((item, index) => {
             const Icon = item.icon
+            if (item.href) {
+              return (
+                <Link
+                  key={index}
+                  href={item.href}
+                  onClick={() => setIsOpen(false)}
+                  className="w-full px-4 py-2 text-left flex items-center gap-3 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-150 text-gray-700"
+                >
+                  <Icon className="w-4 h-4" />
+                  <span className="text-sm font-medium">{item.label}</span>
+                </Link>
+              )
+            }
             return (
               <button
                 key={index}
                 onClick={() => {
-                  item.onClick()
+                  if (item.onClick) { item.onClick() }
                   setIsOpen(false)
                 }}
                 className="w-full px-4 py-2 text-left flex items-center gap-3 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-150 text-gray-700"
