@@ -2,12 +2,13 @@
 'use client';
 
 import { useState, useRef, useEffect, useCallback } from 'react';
+import Hls from 'hls.js';
 import { calculateProgressFromClick, calculateNewTime } from '../utils';
 
 const MAX_REPLAYS = 1;
 const LOOP_DETECTION_THRESHOLD = 1.0;
 
-export const useVideoPlayer = () => {
+export const useVideoPlayer = (hlsSourceUrl?: string) => {
 	// State
 	const [progress, setProgress] = useState(0);
 	const [pauseFlag, setPauseFlag] = useState<boolean>(false);
@@ -15,11 +16,65 @@ export const useVideoPlayer = () => {
 	// Refs
 	const videoRef = useRef<HTMLVideoElement>(null);
 	const progressBarRef = useRef<HTMLDivElement>(null);
+	const hlsRef = useRef<Hls | null>(null);
 	const isDraggingRef = useRef(false);
 	const lastTimeRef = useRef(0);
 	const shouldStopRef = useRef(false);
 	const replayCountRef = useRef(0);
 	const wasPlayingRef = useRef(false);
+
+	// --- Initialize HLS.js ---
+	useEffect(() => {
+		const video = videoRef.current;
+		if (!video || !hlsSourceUrl) return;
+
+		// Check if HLS is supported natively (Safari)
+		if (video.canPlayType('application/vnd.apple.mpegurl')) {
+			video.src = hlsSourceUrl;
+			return;
+		}
+
+		// Check if HLS.js is supported
+		if (Hls.isSupported()) {
+			const hls = new Hls({
+				enableWorker: true,
+				lowLatencyMode: false,
+			});
+
+			hlsRef.current = hls;
+			hls.loadSource(hlsSourceUrl);
+			hls.attachMedia(video);
+
+			// Handle HLS errors
+			hls.on(Hls.Events.ERROR, (event, data) => {
+				if (data.fatal) {
+					switch (data.type) {
+						case Hls.ErrorTypes.NETWORK_ERROR:
+							console.error('HLS: Fatal network error, trying to recover...');
+							hls.startLoad();
+							break;
+						case Hls.ErrorTypes.MEDIA_ERROR:
+							console.error('HLS: Fatal media error, trying to recover...');
+							hls.recoverMediaError();
+							break;
+						default:
+							console.error('HLS: Fatal error, destroying instance...');
+							hls.destroy();
+							break;
+					}
+				}
+			});
+
+			return () => {
+				if (hlsRef.current) {
+					hlsRef.current.destroy();
+					hlsRef.current = null;
+				}
+			};
+		} else {
+			console.error('HLS.js is not supported in this browser');
+		}
+	}, [hlsSourceUrl]);
 
 	// --- Sync React State with Video Events ---
 	useEffect(() => {

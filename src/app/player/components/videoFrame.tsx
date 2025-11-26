@@ -5,12 +5,18 @@ import ControlBar from './controlBar';
 import ProgressBar from './progressBar';
 
 interface VideoFrameProps {
-  videoSrcMp4: string;
-  videoSrcWebm: string;
+  videoSrcMp4?: string;
+  videoSrcWebm?: string;
+  hlsSourceUrl?: string;
   title?: string;
 }
 
-export default function VideoFrame({ videoSrcMp4, videoSrcWebm, title }: VideoFrameProps) {
+export default function VideoFrame({
+  videoSrcMp4,
+  videoSrcWebm,
+  hlsSourceUrl,
+  title,
+}: VideoFrameProps) {
   const {
     videoRef,
     progressBarRef,
@@ -20,7 +26,7 @@ export default function VideoFrame({ videoSrcMp4, videoSrcWebm, title }: VideoFr
     handleProgressBarClick,
     restartVideo,
     togglePlayPause,
-  } = useVideoPlayer();
+  } = useVideoPlayer(hlsSourceUrl);
 
   return (
     <div className="py-3 max-w-3xl max-h-[400px] w-full">
@@ -38,8 +44,12 @@ export default function VideoFrame({ videoSrcMp4, videoSrcWebm, title }: VideoFr
         playsInline
         className="w-full h-full object-cover rounded-lg shadow-2xl shadow-gray-400/50"
       >
-        <source src={videoSrcMp4} type="video/mp4" />
-        <source src={videoSrcWebm} type="video/webm" />
+        {!hlsSourceUrl && (
+          <>
+            {videoSrcMp4 && <source src={videoSrcMp4} type="video/mp4" />}
+            {videoSrcWebm && <source src={videoSrcWebm} type="video/webm" />}
+          </>
+        )}
         <p>Your browser doesn't support video playback.</p>
       </video>
 
