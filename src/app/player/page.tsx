@@ -1,5 +1,3 @@
-// page.tsx
-import Header from '@/components/header';
 import HelpMenu from '@/components/helper-menu';
 import VideoFrame from './components/videoFrame';
 
@@ -8,8 +6,7 @@ export default function HomePage() {
     <section className="flex flex-col justify-center items-center bg-white mx-auto container">
       <VideoFrame
         title="How to forget wifi?"
-        videoSrcMp4="/videos/forgetwifi.mp4"
-        videoSrcWebm="/videos/forgetwifi.webm"
+        hlsSourceUrl="https://customer-l0hpa50v33zzwms9.cloudflarestream.com/0e36583fb492e3997dd314225b7d243a/manifest/video.m3u8"
       />
 
       <HelpMenu />
