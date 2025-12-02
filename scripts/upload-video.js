@@ -17,7 +17,7 @@ const API_TOKEN = process.env.CLOUDFLARE_API_TOKEN;
 const CUSTOMER_SUBDOMAIN = process.env.CLOUDFLARE_CUSTOMER_SUBDOMAIN;
 
 if (!ACCOUNT_ID || !API_TOKEN) {
-  console.error("❌ Missing CLOUDFLARE_ACCOUNT_ID or CLOUDFLARE_API_TOKEN in .env file");
+  console.error("Missing CLOUDFLARE_ACCOUNT_ID or CLOUDFLARE_API_TOKEN in .env file");
   process.exit(1);
 }
 
@@ -37,15 +37,15 @@ const filePath = path.resolve(process.cwd(), fileName);
 
 // Check if file exists
 if (!fs.existsSync(filePath)) {
-  console.error(`❌ File not found: ${filePath}`);
+  console.error(`File not found: ${filePath}`);
   process.exit(1);
 }
 
 const fileStream = fs.createReadStream(filePath);
 const fileSize = fs.statSync(filePath).size;
 
-console.log(`\n📤 Starting upload for: ${fileName}`);
-console.log(`📊 File size: ${(fileSize / 1024 / 1024).toFixed(2)} MB\n`);
+console.log(`\n Starting upload for: ${fileName}`);
+console.log(` File size: ${(fileSize / 1024 / 1024).toFixed(2)} MB\n`);
 
 let mediaId = "";
 
@@ -62,28 +62,28 @@ const upload = new Upload(fileStream, {
   },
   uploadSize: fileSize,
   onError: (error) => {
-    console.error("\n❌ Upload failed:", error.message);
+    console.error("\n Upload failed:", error.message);
     process.exit(1);
   },
   onProgress: (bytesUploaded, bytesTotal) => {
     const percentage = ((bytesUploaded / bytesTotal) * 100).toFixed(2);
-    process.stdout.write(`\r⏳ Progress: ${percentage}%`);
+    process.stdout.write(`\r Progress: ${percentage}%`);
   },
   onSuccess: () => {
-    console.log("\n\n✅ Upload successful!\n");
-    console.log("📹 Video ID:", mediaId);
+    console.log("\n\n Upload successful!\n");
+    console.log("Video ID:", mediaId);
 
     if (CUSTOMER_SUBDOMAIN) {
-      console.log("\n🎬 Playback URLs:");
+      console.log("\n Playback URLs:");
       console.log(`HLS: https://${CUSTOMER_SUBDOMAIN}/${mediaId}/manifest/video.m3u8`);
       console.log(`Thumbnail: https://${CUSTOMER_SUBDOMAIN}/${mediaId}/thumbnails/thumbnail.jpg`);
-      console.log(`\n📋 Copy this HLS URL to test in your player!`);
+      console.log(`\n Copy this HLS URL to test in your player!`);
     } else {
-      console.log("\n💡 Tip: Add CLOUDFLARE_CUSTOMER_SUBDOMAIN to .env to see playback URLs");
+      console.log("\n Tip: Add CLOUDFLARE_CUSTOMER_SUBDOMAIN to .env to see playback URLs");
       console.log("   Find it in Cloudflare dashboard → Stream → Any video URL");
     }
 
-    console.log("\n🌐 View in dashboard:");
+    console.log("\n View in dashboard:");
     console.log(`https://dash.cloudflare.com/?to=/:account/stream/videos/${mediaId}`);
 
     process.exit(0);
