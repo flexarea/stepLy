@@ -3,6 +3,7 @@
 import { useVideoPlayer } from '../hooks/useVideoPlayer';
 import ControlBar from './controlBar';
 import ProgressBar from './progressBar';
+import { useState } from 'react';
 
 interface VideoFrameProps {
   videoSrcMp4?: string;
@@ -28,6 +29,8 @@ export default function VideoFrame({
     togglePlayPause,
   } = useVideoPlayer(hlsSourceUrl);
 
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+
   return (
     <div className="py-3 max-w-3xl max-h-[400px] w-full">
       {title && (
@@ -36,22 +39,32 @@ export default function VideoFrame({
         </h4>
       )}
 
-      <video
-        ref={videoRef}
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="w-full h-full object-cover rounded-lg shadow-2xl shadow-gray-400/50"
-      >
-        {!hlsSourceUrl && (
-          <>
-            {videoSrcMp4 && <source src={videoSrcMp4} type="video/mp4" />}
-            {videoSrcWebm && <source src={videoSrcWebm} type="video/webm" />}
-          </>
-        )}
-        <p>Your browser doesn't support video playback.</p>
-      </video>
+      <div className="relative w-full aspect-video">
+        {
+
+          isLoading &&
+          <div className="absolute inset-0 bg-gray-200 animate-pulse rounded-lg" />
+        }
+
+        <video
+          ref={videoRef}
+          autoPlay
+          loop
+          muted
+          playsInline
+          onLoadStart={() => setIsLoading(true)}
+          onCanPlay={() => setIsLoading(false)}
+          className="w-full h-full object-cover rounded-lg shadow-2xl shadow-gray-400/50"
+        >
+          {!hlsSourceUrl && (
+            <>
+              {videoSrcMp4 && <source src={videoSrcMp4} type="video/mp4" />}
+              {videoSrcWebm && <source src={videoSrcWebm} type="video/webm" />}
+            </>
+          )}
+          <p>Your browser doesn't support video playback.</p>
+        </video>
+      </div>
 
       <ProgressBar
         ref={progressBarRef}
