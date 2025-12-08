@@ -32,14 +32,15 @@ export default function VideoFrame({
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
   return (
-    <div className="py-3 max-w-3xl max-h-[400px] w-full">
+    <div className="py-3 max-h-[400px] max-w-3xl w-full">
       {title && (
         <h4 className="text-lg antialiased font-medium tracking-tighter py-2 mb-2 text-center text-gray-600">
           {title}
         </h4>
       )}
 
-      <div className="relative w-full aspect-video">
+
+      <div className="relative w-full h-full">
         {
 
           isLoading &&

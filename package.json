@@ -42,6 +42,7 @@
     "@testing-library/jest-dom": "^5.17.0",
     "@testing-library/react": "^15.0.7",
     "@types/hls.js": "^1.0.0",
+    "@types/node": "24.10.1",
     "@types/react": "^18.3.18",
     "@types/react-dom": "^19.1.7",
     "@types/testing-library__jest-dom": "^5.14.9",
