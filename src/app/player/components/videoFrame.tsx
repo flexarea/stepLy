@@ -40,7 +40,7 @@ export default function VideoFrame({
       )}
 
 
-      <div className="relative w-full h-full">
+      <div className={`relative w-full h-full ${isLoading ? 'aspect-video' : 'aspect-auto'}`}>
         {
 
           isLoading &&
