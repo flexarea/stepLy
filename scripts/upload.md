@@ -22,9 +22,9 @@ pnpm upload public/videos/forgetwifi.mp4 "How to forget WiFi"
 
 After successful upload, the script will output:
 ```
-✅ Upload successful!
+Upload successful!
 
-📹 Video ID: abc123xyz789
+Video ID: abc123xyz789
 
-🎬 Playback URLs:
+Playback URLs:
 HLS: https://customer-xxxxx.cloudflarestream.com/abc123xyz789/manifest/video.m3u8
