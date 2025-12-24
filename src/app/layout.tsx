@@ -6,7 +6,6 @@ import '@/styles/globals.css';
 import '@/styles/colors.css';
 
 import { siteConfig } from '@/constant/config';
-import Header from '@/components/header';
 
 // !STARTERCONF Change these default meta
 // !STARTERCONF Look at @/constant/config to change them
@@ -55,15 +54,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html>
+    <html lang='eng'>
       <head>
         <title>stepLy</title>
       </head>
       <body className="min-h-screen flex flex-col">
-        <main className='flex-1 flex flex-col items-center bg-white'>
-          <Header />
-          {children}
-        </main>
+        {children}
         {/*
         <footer className='w-full py-4 text-center text-gray-700 bg-white'>
           <p className="text-sm">Copyright © 2025 stepLy. All rights reserved.</p>

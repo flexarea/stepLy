@@ -7,7 +7,12 @@ export default function TutorialLandingPage() {
       <header className="border-b border-gray-100">
         <div className="container mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
-            <div className="flex-1"></div>
+            <div className="flex-1">
+
+              <h1 className="text-2xl font-bold tracking-tight bg-gradient-to-r from-blue-700 to-blue-500 bg-clip-text text-transparent">
+                stepLy
+              </h1>
+            </div>
 
             <nav className="hidden md:flex items-center space-x-8">
               <a href="#features" className="text-gray-600 hover:text-blue-600 transition-colors">
