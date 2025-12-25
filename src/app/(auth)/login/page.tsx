@@ -11,7 +11,9 @@ export default function LoginPage() {
 					</div>
 					StepLy
 				</a>
-				<LoginForm />
+				<LoginForm
+					className="text-blue-500"
+				/>
 			</div>
 		</div>
 	)

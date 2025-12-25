@@ -16,6 +16,7 @@ export const authOptions: AuthOptions = {
 			clientSecret: googleClientSecret
 		})
 	],
+	secret: process.env.NEXTAUTH_SECRET,
 	adapter: SupabaseAdapter({
 		url: supabaseUrl,
 		secret: supabaseSecret
@@ -23,7 +24,6 @@ export const authOptions: AuthOptions = {
 
 	pages: {
 		signIn: '/login',
-		signOut: '/login',
 	},
 	callbacks: {
 		async signIn({ user, account, profile, email, credentials }) {
@@ -33,6 +33,21 @@ export const authOptions: AuthOptions = {
 			return true
 		},
 		async redirect({ url, baseUrl }) {
+			// Prevent redirecting back to /login or /api/auth/signin
+			if (url.includes('/login') || url.includes('/api/auth/signin')) {
+				return baseUrl // Redirect to home page instead
+			}
+
+			// Allows relative callback URLs
+			if (url.startsWith("/")) {
+				return `${baseUrl}${url}`
+			}
+
+			// Allows callback URLs on the same origin
+			if (new URL(url).origin === baseUrl) {
+				return url
+			}
+
 			return baseUrl
 		},
 		async session({ session, token, user }) {
