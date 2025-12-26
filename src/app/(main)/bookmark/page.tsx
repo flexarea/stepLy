@@ -1,16 +1,25 @@
 import BookMarkCard from "./components/BookMarkCard"
 import { BookMarkCardProp } from "./components/BookMarkCard"
+import { getServerSession } from "next-auth"
+import { authOptions } from "@/app/api/auth/[...nextauth]/route"
+import { redirect } from "next/navigation"
 
 export default function Bookmark() {
+  const session = getServerSession(authOptions);
+
+  if (!session) {
+    redirect('/login?callbackUrl=/bookmark');
+  }
+
   const bookmarkExample: BookMarkCardProp =
   {
     videoName: "How to delete WiFi",
-    videoLink: "fakelink.mp4"
+    videoLink: "fakelin.mp4"
   }
   return (
     <div className="w-[81.5vw] flex flex-col">
       <h2 className="py-8">
-        Bookmark
+        Boomark
       </h2>
       <BookMarkCard
         videoName={bookmarkExample.videoName}

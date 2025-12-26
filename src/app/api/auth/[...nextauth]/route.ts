@@ -50,7 +50,13 @@ export const authOptions: AuthOptions = {
 
 			return baseUrl
 		},
-		async session({ session, token, user }) {
+		async session({ session, user }) {
+
+			if (session) {
+				/*
+				 * TODO: Add user id to session here
+				 * */
+			}
 
 			return session
 		},
