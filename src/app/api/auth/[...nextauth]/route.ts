@@ -1,17 +1,29 @@
 import NextAuth, { AuthOptions } from "next-auth"
 import GoogleProvider from "next-auth/providers/google";
+import { SupabaseAdapter, SupabaseAdapterOptions } from "@auth/supabase-adapter";
+
+const supabaseUrl = process.env.SUPABASE_URL!
+const supabaseSecret = process.env.SUPABASE_SERVICE_ROLE_KEY!
+
+const googleClientId = process.env.GOOGLE_CLIENT_ID!
+const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET!
 
 
 export const authOptions: AuthOptions = {
 	providers: [
 		GoogleProvider({
-			clientId: process.env.GOOGLE_CLIENT_ID,
-			clientSecret: process.env.GOOGLE_CLIENT_SECRET
+			clientId: googleClientId,
+			clientSecret: googleClientSecret
 		})
 	],
+	secret: process.env.NEXTAUTH_SECRET,
+	adapter: SupabaseAdapter({
+		url: supabaseUrl,
+		secret: supabaseSecret
+	}),
+
 	pages: {
 		signIn: '/login',
-		signOut: '/login',
 	},
 	callbacks: {
 		async signIn({ user, account, profile, email, credentials }) {
@@ -21,6 +33,21 @@ export const authOptions: AuthOptions = {
 			return true
 		},
 		async redirect({ url, baseUrl }) {
+			// Prevent redirecting back to /login or /api/auth/signin
+			if (url.includes('/login') || url.includes('/api/auth/signin')) {
+				return baseUrl // Redirect to home page instead
+			}
+
+			// Allows relative callback URLs
+			if (url.startsWith("/")) {
+				return `${baseUrl}${url}`
+			}
+
+			// Allows callback URLs on the same origin
+			if (new URL(url).origin === baseUrl) {
+				return url
+			}
+
 			return baseUrl
 		},
 		async session({ session, token, user }) {
