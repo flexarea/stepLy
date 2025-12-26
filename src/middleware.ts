@@ -4,21 +4,14 @@ import type { NextRequest } from "next/server"
 import { getToken } from "next-auth/jwt"
 
 export async function middleware(request: NextRequest) {
-        const token = await getToken({
-                req: request,
-                secret: process.env.NEXTAUTH_SECRET
-        })
 
-        const isAuthenticated = !!token
+        const sessionToken = request.cookies.get('next-auth.session-token')
 
-        // Protected routes
-        const protectedPaths = ['/bookmark', '/settings']
-        const isProtectedPath = protectedPaths.some(path =>
-                request.nextUrl.pathname.startsWith(path)
-        )
+        if (sessionToken) {
+                console.log(sessionToken)
+        }
 
-        // If trying to access protected route without auth
-        if (isProtectedPath && !isAuthenticated) {
+        if (!sessionToken) {
                 const loginUrl = new URL('/login', request.url)
                 loginUrl.searchParams.set('callbackUrl', request.nextUrl.pathname)
                 return NextResponse.redirect(loginUrl)

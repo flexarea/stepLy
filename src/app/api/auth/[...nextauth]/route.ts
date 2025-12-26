@@ -1,6 +1,6 @@
 import NextAuth, { AuthOptions } from "next-auth"
 import GoogleProvider from "next-auth/providers/google";
-import { SupabaseAdapter, SupabaseAdapterOptions } from "@auth/supabase-adapter";
+import { SupabaseAdapter } from "@auth/supabase-adapter";
 
 const supabaseUrl = process.env.SUPABASE_URL!
 const supabaseSecret = process.env.SUPABASE_SERVICE_ROLE_KEY!
@@ -50,7 +50,14 @@ export const authOptions: AuthOptions = {
 
 			return baseUrl
 		},
-		async session({ session, token, user }) {
+		async session({ session, user }) {
+
+			if (session) {
+				/*
+				 * TODO: Add user id to session here
+				 * */
+			}
+
 			return session
 		},
 	},
