@@ -53,6 +53,7 @@ export const authOptions: AuthOptions = {
 		async session({ session, user }) {
 
 			if (session) {
+				console.log(session.user)
 				/*
 				 * TODO: Add user id to session here
 				 * */

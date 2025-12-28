@@ -4,8 +4,10 @@ import { getServerSession } from "next-auth"
 import { authOptions } from "@/app/api/auth/[...nextauth]/route"
 import { redirect } from "next/navigation"
 
-export default function Bookmark() {
-  const session = getServerSession(authOptions);
+export default async function Bookmark() {
+  const session = await getServerSession(authOptions);
+
+  console.log("session from db", session)
 
   if (!session) {
     redirect('/login?callbackUrl=/bookmark');
