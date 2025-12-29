@@ -16,7 +16,7 @@ export default function Header() {
             <Link
               href={"/player"}
             >
-              <h1 className="text-2xl text-dark font-bold tracking-tight bg-clip-text text-transparent">
+              <h1 className="text-2xl text-black font-bold tracking-tight">
                 stepLy
               </h1>
             </Link>
