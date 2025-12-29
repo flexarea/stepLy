@@ -6,6 +6,7 @@ import '@/styles/globals.css';
 import '@/styles/colors.css';
 
 import { siteConfig } from '@/constant/config';
+import SessionProvider from '@/components/sessionProvider';
 
 // !STARTERCONF Change these default meta
 // !STARTERCONF Look at @/constant/config to change them
@@ -59,12 +60,14 @@ export default function RootLayout({
         <title>stepLy</title>
       </head>
       <body className="min-h-screen flex flex-col">
-        {children}
-        {/*
+        <SessionProvider>
+          {children}
+          {/*
         <footer className='w-full py-4 text-center text-gray-700 bg-white'>
           <p className="text-sm">Copyright © 2025 stepLy. All rights reserved.</p>
         </footer>
         */}
+        </SessionProvider>
       </body>
     </html>
   );

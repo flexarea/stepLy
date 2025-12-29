@@ -4,12 +4,18 @@ import { useState, useRef, useEffect } from "react"
 import { User, Bookmark, Settings, LogOut } from "lucide-react"
 import Link from "next/link"
 import { signOut } from "next-auth/react"
+import { useSession } from "next-auth/react"
 
 
 export default function AvatarMenu() {
+
   const [isOpen, setIsOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
 
+  const { data: session } = useSession();
+
+  // Get user initial from session name or email
+  const userInitial = session?.user?.name?.[0]?.toUpperCase() || session?.user?.email?.[0]?.toUpperCase() || null;
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -22,6 +28,10 @@ export default function AvatarMenu() {
     return () => document.removeEventListener("mousedown", handleClickOutside)
   }, [])
 
+  /*
+   * TODO: switch login/logout label based on session status
+   *
+   * */
   const menuItems = [
     { icon: Bookmark, label: "Bookmarks", href: "/bookmark" },
     { icon: Settings, label: "Setting", href: "/settings" },
@@ -35,7 +45,13 @@ export default function AvatarMenu() {
         onClick={() => setIsOpen(!isOpen)}
         className="w-10 h-10 bg-dark rounded-full flex items-center justify-center hover:shadow-lg transition-all duration-200"
       >
-        <User className="w-5 h-5 text-white" />
+        {session && userInitial ? (
+          <div className="w-5 h-5 text-white flex items-center justify-center text-sm font-semibold">
+            {userInitial}
+          </div>
+        ) : (
+          <User className="w-5 h-5 text-white" />
+        )}
       </button>
 
       {/* Popup Menu */}

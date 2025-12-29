@@ -20,12 +20,12 @@ const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(
       >
         <div className="w-full h-1 bg-gray-300 rounded-full overflow-hidden">
           <div
-            className="h-full bg-blue-500 rounded-full will-change-[width]"
+            className="h-full bg-dark rounded-full will-change-[width]"
             style={{ width: `${progress}%` }}
           />
         </div>
         <div
-          className="absolute top-1/2 transform -translate-y-1/2 w-3 h-3 bg-blue-500 rounded-full shadow-sm group-hover:scale-125 transition-transform will-change-[left]"
+          className="absolute top-1/2 transform -translate-y-1/2 w-3 h-3 bg-dark rounded-full shadow-sm group-hover:scale-125 transition-transform will-change-[left]"
           style={{ left: `${progress}%`, marginLeft: '-6px' }}
         />
       </div>

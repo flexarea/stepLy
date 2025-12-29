@@ -1,6 +1,9 @@
 import HelpMenu from '@/components/helper-menu';
 import VideoFrame from './components/videoFrame';
 
+/*
+ * TODO: load video ID from database
+ * */
 export default function HomePage() {
   return (
     <section className="flex flex-col justify-center items-center bg-white mx-auto container">
