@@ -28,6 +28,10 @@ export default function AvatarMenu() {
     return () => document.removeEventListener("mousedown", handleClickOutside)
   }, [])
 
+  /*
+   * TODO: switch login/logout label based on session status
+   *
+   * */
   const menuItems = [
     { icon: Bookmark, label: "Bookmarks", href: "/bookmark" },
     { icon: Settings, label: "Setting", href: "/settings" },

@@ -1,5 +1,5 @@
 import * as React from 'react';
-
+import HelpMenu from '@/components/helper-menu';
 import '@/styles/globals.css';
 // !STARTERCONF This is for demo purposes, remove @/styles/colors.css import immediately
 import '@/styles/colors.css';
@@ -15,6 +15,7 @@ export default function MainLayout({
     <main className='flex-1 flex flex-col items-center bg-white'>
       <Header />
       {children}
+      <HelpMenu />
     </main>
   );
 }
