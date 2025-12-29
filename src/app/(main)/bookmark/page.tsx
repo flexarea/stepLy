@@ -7,11 +7,11 @@ import { redirect } from "next/navigation"
 export default async function Bookmark() {
   const session = await getServerSession(authOptions);
 
-  console.log("session from db", session)
 
   if (!session) {
     redirect('/login?callbackUrl=/bookmark');
   }
+
 
   const bookmarkExample: BookMarkCardProp =
   {
