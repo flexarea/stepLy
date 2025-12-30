@@ -6,3 +6,9 @@ export type VideoSeed = {
 	thumbnail_path?: string;
 };
 
+export type videoTutorialMetadata = {
+	path: string;
+	VideoName: string;
+	videoTitle: string;
+}
+
