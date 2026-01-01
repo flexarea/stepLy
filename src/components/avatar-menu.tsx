@@ -5,14 +5,19 @@ import { User, Bookmark, Settings, LogOut } from "lucide-react"
 import Link from "next/link"
 import { signOut } from "next-auth/react"
 import { useSession } from "next-auth/react"
+import { redirect } from "next/navigation"
 
 
 export default function AvatarMenu() {
 
-  const [isOpen, setIsOpen] = useState(false)
-  const menuRef = useRef<HTMLDivElement>(null)
+  const [isOpen, setIsOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const [sessionStatus, setSessionStatus] = useState<string>("");
+  const { data: session, status } = useSession();
 
-  const { data: session } = useSession();
+  useEffect(() => {
+    setSessionStatus(status);
+  }, [status])
 
   // Get user initial from session name or email
   const userInitial = session?.user?.name?.[0]?.toUpperCase() || session?.user?.email?.[0]?.toUpperCase() || null;
@@ -28,14 +33,19 @@ export default function AvatarMenu() {
     return () => document.removeEventListener("mousedown", handleClickOutside)
   }, [])
 
-  /*
-   * TODO: switch login/logout label based on session status
-   *
-   * */
+
+  const handleAuth = () => {
+    if (status === "unauthenticated") {
+      redirect('/login?callbackUrl=/');
+    } else {
+      signOut();
+    }
+  }
+
   const menuItems = [
     { icon: Bookmark, label: "Bookmarks", href: "/bookmark" },
     { icon: Settings, label: "Setting", href: "/settings" },
-    { icon: LogOut, label: "Sign Out", onClick: () => signOut() },
+    { icon: LogOut, label: `${(sessionStatus === "authenticated") ? "Sign Out" : "Sign In"}`, onClick: handleAuth },
   ]
 
   return (
