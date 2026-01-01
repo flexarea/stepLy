@@ -5,6 +5,7 @@ import { fileURLToPath } from 'url';
 import { Upload } from 'tus-js-client';
 import dotenv from 'dotenv';
 import { recordingMetadata } from '../local/recorded_tutorials/metadata.js'
+import { promise } from 'zod';
 dotenv.config({ path: ".env.local" });
 
 
@@ -24,55 +25,16 @@ if (!ACCOUNT_ID || !API_TOKEN) {
   process.exit(1);
 }
 
-// Get file from command line
-/*
- *
-const fileName = process.argv[2];
-const videoTitle = process.argv[3] || fileName;
- * */
-
-
-/*
- *
-  if (!fileName) {
-    console.error("Usage: node upload-video.js <filename> [title]");
-    console.error("Example: node upload-video.js test.mp4 'My Video'");
-    process.exit(1);
-  }
- * */
-
-//const filePath = path.resolve(process.cwd(), fileName);
-
-
-// Check if file exists
-/*
- *
-if (!fs.existsSync(filePath)) {
-  console.error(`File not found: ${filePath}`);
-  process.exit(1);
-}
- * */
-
-/*
-const fileStream = fs.createReadStream(filePath);
-const fileSize = fs.statSync(filePath).size;
- * */
-
-/*
-console.log(`\n Starting upload for: ${fileName}`);
-console.log(` File size: ${(fileSize / 1024 / 1024).toFixed(2)} MB\n`);
-
- * */
-
-const uploadVideoBatch = () => {
-  recordingMetadata.forEach((val) => {
-    const { pathName, fileName, videoTitle } = val;
-    const filePath = path.resolve(pathName, fileName)
+const uploadSingleVideo = (videoData) => {
+  return new Promise((resolve, reject) => {
+    const { pathName, fileName, videoTitle } = videoData;
+    const filePath = path.resolve(pathName, fileName);
 
     if (!fs.existsSync(filePath)) {
-      console.error(`File not found: ${filePath}`);
-      process.exit(1);
+      reject(new Error(`File not found: ${filePath}`))
+      return
     }
+
 
     const fileStream = fs.createReadStream(filePath);
     const fileSize = fs.statSync(filePath).size;
@@ -96,7 +58,7 @@ const uploadVideoBatch = () => {
       uploadSize: fileSize,
       onError: (error) => {
         console.error("\n Upload failed:", error.message);
-        process.exit(1);
+        reject(error)
       },
       onProgress: (bytesUploaded, bytesTotal) => {
         const percentage = ((bytesUploaded / bytesTotal) * 100).toFixed(2);
@@ -119,6 +81,8 @@ const uploadVideoBatch = () => {
         console.log("\n View in dashboard:");
         console.log(`https://dash.cloudflare.com/?to=/:account/stream/videos/${mediaId}`);
 
+        resolve({ mediaId, fileName })
+
       },
       onAfterResponse: (req, res) => {
         return new Promise((resolve) => {
@@ -133,6 +97,21 @@ const uploadVideoBatch = () => {
 
     upload.start();
   })
-  process.exit(0);
+}
+
+const uploadVideoBatch = async () => {
+  try {
+
+    for (const video of recordingMetadata) {
+      const result = await uploadSingleVideo(video)
+      console.log(`${result.fileName} ID: ${result.mediaId}`)
+    }
+    console.log("\n\n==== All uploads completed ====")
+    process.exit(0);
+  } catch (error) {
+    console.log("Batch Upload Failed")
+    console.error(error)
+    process.exit(1);
+  }
 }
 uploadVideoBatch();
