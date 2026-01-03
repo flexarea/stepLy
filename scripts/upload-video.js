@@ -49,7 +49,7 @@ const uploadSingleVideo = (videoData) => {
       headers: {
         Authorization: `Bearer ${API_TOKEN}`,
       },
-      chunkSize: 50 * 1024 * 1024, // 50 MB chunks
+      chunkSize: 5 * 1024 * 1024, // 50 MB chunks
       retryDelays: [0, 3000, 5000, 10000, 20000],
       metadata: {
         name: videoTitle,
