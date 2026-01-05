@@ -1,15 +1,13 @@
 import HelpMenu from '@/components/helper-menu';
 import VideoFrame from './components/videoFrame';
 import { supabaseClient } from '@/lib/client';
-import { VideoData } from '@/types/video';
-//import { useState, useEffect } from 'react';
 
 
 export default async function PlayerInterface() {
   const { data: video } = await supabaseClient
     .from("videos")
     .select("*")
-    .eq("cloudflare_video_id", "b9d5431b61d40a135e3b925b42926ffd")
+    .eq("cloudflare_video_id", "484f072f3fa0285f505152a8c5af2477")
     .maybeSingle();
 
   if (!video) {
