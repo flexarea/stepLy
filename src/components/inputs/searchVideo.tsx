@@ -3,10 +3,11 @@
 import { Search } from 'lucide-react';
 
 import { Input } from '@/components/ui/input';
-import { useState } from 'react';
+import { useSearch } from '../providers/searchProvider';
 
-export default function SearchJob() {
-    const [searchQuery, setSearchQuery] = useState('');
+export default function SearchVideo() {
+
+  const { searchQuery, setSearchQuery } = useSearch();
 
   return (
     <div className='w-full'>

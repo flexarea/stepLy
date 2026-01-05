@@ -33,6 +33,9 @@ export default function VideoFrame({
 
   return (
     <div className="py-3 max-h-[400px] max-w-3xl w-full">
+      {/*
+        TODO: add search query result
+      */}
       {title && (
         <h4 className="text-lg antialiased font-medium tracking-tighter py-2 mb-2 text-center text-gray-600">
           {title}
