@@ -1,8 +1,6 @@
 import HelpMenu from '@/components/helper-menu';
 import VideoFrame from './components/videoFrame';
 import { supabaseClient } from '@/lib/client';
-import { VideoData } from '@/types/video';
-//import { useState, useEffect } from 'react';
 
 
 export default async function PlayerInterface() {
