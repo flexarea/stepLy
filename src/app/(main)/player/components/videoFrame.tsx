@@ -7,7 +7,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useSearch } from '@/components/providers/searchProvider';
 import { getVideos } from '@/lib/db/videos';
 import { dbVideoData } from '@/types/video';
-import { useRouter, usePathname } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 
 interface VideoFrameProps {
   videoSrcMp4?: string;
@@ -39,11 +39,13 @@ export default function VideoFrame({
   const [videoDataArray, setVideoDataArray] = useState<any>([])
   const [filteredVideoArray, setFilteredVideo] = useState<dbVideoData[]>([])
   const { searchQuery, setSearchQuery } = useSearch()
-  const pathname = usePathname();
-
-  const prevPathRef = useRef<string | null>(null);
-
   const router = useRouter()
+
+  const handleResultClick = (videoObject: dbVideoData) => {
+    setSearchQuery("")
+    setIsOpen(false)
+    router.push(`/player/${videoObject.id}`)
+  }
 
   const handleSearch = (videoList: dbVideoData[], searchQuery: string) => {
     const matchQuery = videoList.filter((item: dbVideoData) => {
@@ -66,26 +68,11 @@ export default function VideoFrame({
   }, [])
 
   useEffect(() => {
-    // Route changed - close search and update previous path
-    if (prevPathRef.current && prevPathRef.current !== pathname) {
-      setIsOpen(false);
-      prevPathRef.current = pathname; // Update the ref
-      return; // Exit early, don't process search
-    }
-
-    // Update prevPathRef if it's the first render
-    if (!prevPathRef.current) {
-      prevPathRef.current = pathname;
-    }
-
-    // Only open if there's an actual search query
     if (searchQuery && searchQuery.trim()) {
-      setIsOpen(true);
-      setFilteredVideo(handleSearch(videoDataArray, searchQuery));
-    } else {
-      setIsOpen(false);
+      setIsOpen(true)
+      setFilteredVideo(handleSearch(videoDataArray, searchQuery))
     }
-  }, [searchQuery, pathname, videoDataArray]);
+  }, [searchQuery])
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -107,7 +94,7 @@ export default function VideoFrame({
         <div className="flex flex-col items-center absolute left-[54%] w-[457px] h-[300px] bg-white/100 rounded-lg shadow-lg border z-50 -translate-x-1/2 overflow-auto" ref={searchOutBoxRef}>
           {filteredVideoArray.map((filteredVideo, index) => (
             <button key={index} className="py-3 w-full hover:bg-[oklch(96.7%_0.003_264.542)]"
-              onClick={() => router.push(`/player/${filteredVideo.id}`)}
+              onClick={() => handleResultClick(filteredVideo)}
             >
               {filteredVideo.video_title}
             </button>
