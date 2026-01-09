@@ -6,6 +6,14 @@ export type VideoData = {
 	thumbnail_path?: string;
 };
 
+export type dbVideoData = {
+	id: string;
+	video_title: string;
+	file_size: string;
+	created_at: string
+	cloudflare_video_id: string;
+}
+
 export type videoTutorialMetadata = {
 	path: string;
 	VideoName: string;
