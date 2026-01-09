@@ -8,7 +8,7 @@ import { useEffect, useState } from 'react';
 import { dbVideoData } from '@/types/video';
 import { Spinner } from '@/components/ui/spinner';
 
-const constantVideoId = "484f072f3fa0285f505152a8c5af2477"
+const constantVideoId = "1b7d90ff-9cc9-4f38-9e14-f76b60ba2b88"
 
 export default function PlayerInterface() {
   const param = useParams()
@@ -21,7 +21,7 @@ export default function PlayerInterface() {
       const { data, error } = await supabaseClient
         .from("videos")
         .select("*")
-        .eq("cloudflare_video_id", param.micro_tutorial_id ?? constantVideoId)
+        .eq("id", param.micro_tutorial_id ?? constantVideoId)
         .maybeSingle();
       if (error) {
         setVideo(null)
