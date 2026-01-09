@@ -5,6 +5,9 @@ import ControlBar from './controlBar';
 import ProgressBar from './progressBar';
 import { useState, useEffect, useRef } from 'react';
 import { useSearch } from '@/components/providers/searchProvider';
+import { getVideos } from '@/lib/db/videos';
+import { dbVideoData } from '@/types/video';
+import { useRouter } from 'next/navigation';
 
 interface VideoFrameProps {
   videoSrcMp4?: string;
@@ -32,12 +35,42 @@ export default function VideoFrame({
 
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const searchOutBoxRef = useRef<HTMLDivElement>(null)
-  const [isOpen, setIsOpen] = useState<boolean>(true)
+  const [isOpen, setIsOpen] = useState<boolean>(false)
+  const [videoDataArray, setVideoDataArray] = useState<any>([])
+  const [filteredVideoArray, setFilteredVideo] = useState<dbVideoData[]>([])
   const { searchQuery, setSearchQuery } = useSearch()
+  const router = useRouter()
+
+  const handleResultClick = (videoObject: dbVideoData) => {
+    setSearchQuery("")
+    setIsOpen(false)
+    router.push(`/player/${videoObject.id}`)
+  }
+
+  const handleSearch = (videoList: dbVideoData[], searchQuery: string) => {
+    const matchQuery = videoList.filter((item: dbVideoData) => {
+      return (
+        item.video_title
+          .toLowerCase()
+          .includes(searchQuery.toLowerCase())
+      )
+    })
+    return matchQuery
+  }
+
+  useEffect(() => {
+    async function fetchVideo() {
+      const videoData = await getVideos()
+      console.log(videoData)
+      setVideoDataArray(videoData)
+    }
+    fetchVideo()
+  }, [])
 
   useEffect(() => {
     if (searchQuery && searchQuery.trim()) {
       setIsOpen(true)
+      setFilteredVideo(handleSearch(videoDataArray, searchQuery))
     }
   }, [searchQuery])
 
@@ -58,7 +91,15 @@ export default function VideoFrame({
         TODO: add search query result
       */}
       {isOpen &&
-        <div className="absolute left-1/2 w-[400px] h-[300px] bg-white/95 rounded-lg shadow-lg border z-50 -translate-x-1/2 overflow-auto" ref={searchOutBoxRef}>
+        <div className="flex flex-col items-center absolute left-[54%] w-[457px] h-[300px] bg-white/100 rounded-lg shadow-lg border z-50 -translate-x-1/2 overflow-auto" ref={searchOutBoxRef}>
+          {filteredVideoArray.map((filteredVideo, index) => (
+            <button key={index} className="py-3 w-full hover:bg-[oklch(96.7%_0.003_264.542)]"
+              onClick={() => handleResultClick(filteredVideo)}
+            >
+              {filteredVideo.video_title}
+            </button>
+          ))
+          }
         </div>
       }
 
