@@ -3,7 +3,8 @@
 import { useVideoPlayer } from '../hooks/useVideoPlayer';
 import ControlBar from './controlBar';
 import ProgressBar from './progressBar';
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { useSearch } from '@/components/providers/searchProvider';
 
 interface VideoFrameProps {
   videoSrcMp4?: string;
@@ -30,12 +31,37 @@ export default function VideoFrame({
   } = useVideoPlayer(hlsSourceUrl);
 
   const [isLoading, setIsLoading] = useState<boolean>(true);
+  const searchOutBoxRef = useRef<HTMLDivElement>(null)
+  const [isOpen, setIsOpen] = useState<boolean>(true)
+  const { searchQuery, setSearchQuery } = useSearch()
+
+  useEffect(() => {
+    if (searchQuery && searchQuery.trim()) {
+      setIsOpen(true)
+    }
+  }, [searchQuery])
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (searchOutBoxRef.current && !searchOutBoxRef.current.contains(event.target as Node)) {
+        setIsOpen(false)
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside)
+    return () => document.removeEventListener("mousedown", handleClickOutside)
+  }, [])
 
   return (
     <div className="py-3 max-h-[400px] max-w-3xl w-full">
       {/*
         TODO: add search query result
       */}
+      {isOpen &&
+        <div className="absolute left-1/2 w-[400px] h-[300px] bg-white/95 rounded-lg shadow-lg border z-50 -translate-x-1/2 overflow-auto" ref={searchOutBoxRef}>
+        </div>
+      }
+
       {title && (
         <h4 className="text-lg antialiased font-medium tracking-tighter py-2 mb-2 text-center text-gray-600">
           {title}
