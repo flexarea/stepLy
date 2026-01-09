@@ -20,3 +20,16 @@ export type videoTutorialMetadata = {
 	videoTitle: string;
 }
 
+export type bookmarkData = {
+	user_id: string;
+	video_id: string;
+}
+export type bookmarkDBResponse = {
+	video_id: string;
+	videos: {
+		video_title: string;
+		id: string;
+	};
+
+}
+

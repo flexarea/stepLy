@@ -34,6 +34,7 @@ export default function AvatarMenu() {
   }, [])
 
 
+  /*TODO:clear route param when rerouting to home*/
   const handleAuth = () => {
     if (status === "unauthenticated") {
       redirect('/login?callbackUrl=/');

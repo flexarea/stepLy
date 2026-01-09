@@ -26,7 +26,6 @@ export default function PlayerInterface() {
       if (error) {
         setVideo(null)
       }
-      console.log(data)
       setVideo(data)
     }
 
@@ -43,6 +42,7 @@ export default function PlayerInterface() {
       <VideoFrame
         title={video.video_title}
         hlsSourceUrl={`https://customer-l0hpa50v33zzwms9.cloudflarestream.com/${video.cloudflare_video_id}/manifest/video.m3u8`}
+        currentVideoId={video.id}
       />
       <HelpMenu />
     </section>
