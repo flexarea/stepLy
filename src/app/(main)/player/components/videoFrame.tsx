@@ -14,6 +14,7 @@ interface VideoFrameProps {
   videoSrcWebm?: string;
   hlsSourceUrl?: string;
   title?: string;
+  currentVideoId: string
 }
 
 export default function VideoFrame({
@@ -21,6 +22,7 @@ export default function VideoFrame({
   videoSrcWebm,
   hlsSourceUrl,
   title,
+  currentVideoId
 }: VideoFrameProps) {
   const {
     videoRef,
@@ -149,6 +151,7 @@ export default function VideoFrame({
           onAction={restartVideo}
           handlePause={togglePlayPause}
           pauseFlag={pauseFlag}
+          currentVideoId={currentVideoId}
         />
       </div>
     </div>
