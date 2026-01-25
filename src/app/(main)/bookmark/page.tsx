@@ -7,6 +7,7 @@ import { useSession } from "next-auth/react"
 import { useState, useEffect } from "react"
 import { Session } from "next-auth"
 import { useRouter } from "next/navigation"
+import { ApiResponse } from "@/types/api"
 
 type BookmarkResult = {
   video_id: string;
@@ -16,18 +17,6 @@ type BookmarkResult = {
   };
 }
 
-type ApiResponse = {
-  success: boolean;
-  data: Array<{
-    video_id: string;
-    videos: {
-      video_title: string;
-      id: string;
-    };
-  }> | null;
-  message?: string;
-  status: number;
-}
 
 export default function Bookmark() {
 

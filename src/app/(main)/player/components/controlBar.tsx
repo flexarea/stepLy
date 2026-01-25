@@ -5,6 +5,7 @@ import { useSession } from 'next-auth/react';
 import { redirect } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import { bookmarkDBResponse } from '@/types/video';
+import { ApiResponse } from '@/types/api';
 
 type ControlBarProps = {
   onAction: () => void
@@ -12,20 +13,7 @@ type ControlBarProps = {
   pauseFlag: boolean
   currentVideoId: string
 }
-{/*TODO: refactor: move this to /types*/ }
 
-type ApiResponse = {
-  success: boolean;
-  data: Array<{
-    video_id: string;
-    videos: {
-      video_title: string;
-      id: string;
-    };
-  }> | null;
-  message?: string;
-  status: number;
-}
 
 const tempVideoPlaceHolderId = "1b7d90ff-9cc9-4f38-9e14-f76b60ba2b88"
 
@@ -71,7 +59,6 @@ const ControlBar = ({ onAction, handlePause, pauseFlag, currentVideoId }: Contro
   const handleBookMark = async () => {
     if (status === "unauthenticated") {
       redirect('/login?callbackUrl=/');
-      return;
     }
     const videoToBookmark = { video_id: currentVideoId }
 

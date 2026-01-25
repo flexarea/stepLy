@@ -7,6 +7,7 @@ import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { dbVideoData } from '@/types/video';
 import { Spinner } from '@/components/ui/spinner';
+import VideoStepper from '@/components/stepper/default';
 
 const constantVideoId = "1b7d90ff-9cc9-4f38-9e14-f76b60ba2b88"
 
@@ -39,6 +40,7 @@ export default function PlayerInterface() {
 
   return (
     <section className="flex flex-col justify-center items-center bg-white mx-auto container">
+      <VideoStepper />
       <VideoFrame
         title={video.video_title}
         hlsSourceUrl={`https://customer-l0hpa50v33zzwms9.cloudflarestream.com/${video.cloudflare_video_id}/manifest/video.m3u8`}
