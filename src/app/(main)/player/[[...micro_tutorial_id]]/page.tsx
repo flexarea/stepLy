@@ -9,7 +9,7 @@ import { dbVideoData } from '@/types/video';
 import { Spinner } from '@/components/ui/spinner';
 import VideoStepper from '@/components/stepper/default';
 
-const constantVideoId = "1b7d90ff-9cc9-4f38-9e14-f76b60ba2b88"
+const constantVideoId = "8979ace0-74d8-4f8d-afa2-96025361c58c"
 
 export default function PlayerInterface() {
   const param = useParams()
@@ -28,6 +28,7 @@ export default function PlayerInterface() {
         setVideo(null)
       }
       setVideo(data)
+      console.log(data)
     }
 
     fetchData();

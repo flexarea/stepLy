@@ -1,4 +1,6 @@
 // src/types/video.ts
+
+//CLOUDFLARE
 export type VideoData = {
 	video_title: string;
 	cloudflare_video_id: string;
@@ -6,12 +8,14 @@ export type VideoData = {
 	thumbnail_path?: string;
 };
 
+//SUPABASE
 export type dbVideoData = {
 	id: string;
 	video_title: string;
 	file_size: string;
 	created_at: string
 	cloudflare_video_id: string;
+	action_timestamp: JSON;
 }
 
 export type videoTutorialMetadata = {
