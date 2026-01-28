@@ -23,3 +23,15 @@ export const calculateNewTime = (
 	const time = (progressPercentage / 100) * duration;
 	return Number.isFinite(time) ? time : 0;
 }
+
+export const safePlay = async (video: HTMLVideoElement) => {
+	try {
+		await video.play();
+	} catch (error) {
+		// Play was interrupted - this is fine, just ignore it
+		// Only log if it's not an AbortError (which happens during seeks)
+		if (error instanceof DOMException && error.name !== 'AbortError') {
+			console.warn('Video play failed:', error);
+		}
+	}
+};

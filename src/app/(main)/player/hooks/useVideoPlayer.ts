@@ -3,7 +3,7 @@
 
 import { useState, useRef, useEffect, useCallback } from 'react';
 import Hls from 'hls.js';
-import { calculateProgressFromClick, calculateNewTime } from '../utils';
+import { calculateProgressFromClick, calculateNewTime, safePlay } from '../utils';
 
 const MAX_REPLAYS = 1;
 const LOOP_DETECTION_THRESHOLD = 1.0;
@@ -138,10 +138,11 @@ export const useVideoPlayer = (hlsSourceUrl?: string) => {
 	// --- Global Drag Listeners ---
 	useEffect(() => {
 		const handleMouseUp = () => {
+			const video = videoRef.current
 			if (isDraggingRef.current) {
 				isDraggingRef.current = false;
-				if (wasPlayingRef.current && !shouldStopRef.current && videoRef.current) {
-					videoRef.current.play();
+				if (wasPlayingRef.current && !shouldStopRef.current && video) {
+					safePlay(video)
 				}
 			}
 		};
@@ -170,7 +171,7 @@ export const useVideoPlayer = (hlsSourceUrl?: string) => {
 			setProgress(0);
 			video.currentTime = 0;
 			video.loop = true;
-			video.play();
+			safePlay(video)
 		}
 	};
 
@@ -181,7 +182,7 @@ export const useVideoPlayer = (hlsSourceUrl?: string) => {
 		if (shouldStopRef.current) {
 			restartVideo();
 		} else if (video.paused) {
-			video.play();
+			safePlay(video)
 		} else {
 			video.pause();
 		}
