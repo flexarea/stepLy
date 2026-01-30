@@ -6,6 +6,7 @@ export type VideoData = {
 	cloudflare_video_id: string;
 	file_size?: number;
 	thumbnail_path?: string;
+	action_timestamp?: JSON;
 };
 
 //SUPABASE
