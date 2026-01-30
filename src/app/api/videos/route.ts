@@ -41,7 +41,7 @@ export async function POST(request: Request) {
 	})
 
 
-	const { data, error } = await supabaseAdmin.from("videos").insert(videosMetadata).select()
+	const { data, error } = await supabaseAdmin.from("videos").insert(combinedActionTimeStamp).select()
 
 	if (error) {
 		return NextResponse.json({
