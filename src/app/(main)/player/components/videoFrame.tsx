@@ -112,7 +112,8 @@ export default function VideoFrame({
       )}
 
 
-      <div className={`relative w-full h-full ${isLoading ? 'aspect-video' : 'aspect-auto'}`}>
+      {/*<div className={`relative w-full h-full ${isLoading ? 'aspect-video' : 'aspect-auto'}`}>*/}
+      <div className="relative w-full h-[500px]">
         {
 
           isLoading &&
@@ -127,7 +128,7 @@ export default function VideoFrame({
           playsInline
           onLoadStart={() => setIsLoading(true)}
           onCanPlay={() => setIsLoading(false)}
-          className="w-full h-full object-cover rounded-lg shadow-2xl shadow-gray-400/50"
+          className="w-full h-full  object-cover rounded-lg shadow-2xl shadow-gray-400/50"
         >
           {!hlsSourceUrl && (
             <>
