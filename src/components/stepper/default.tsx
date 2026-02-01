@@ -23,7 +23,7 @@ const steps = {
 
 export default function VideoStepper({ actionTimestamps }: Props) {
   return (
-    <Stepper defaultValue={1} className="space-y-8">
+    <Stepper defaultValue={1} className="space-y-8 pt-6">
       <StepperNav className='flex justify-center'>
         {Object.entries(steps).map(([time, content], index) => (
           <StepperItem key={index} step={index + 1}>
