@@ -29,21 +29,33 @@ export const useVideoPlayer = (hlsSourceUrl?: string) => {
 		if (!video || !hlsSourceUrl) return;
 
 		// Check if HLS is supported natively (Safari)
+		/*
 		if (video.canPlayType('application/vnd.apple.mpegurl')) {
+			console.log('NATIVE HLS - setting src directly');
 			video.src = hlsSourceUrl;
 			return;
 		}
+		 * */
 
 		// Check if HLS.js is supported
 		if (Hls.isSupported()) {
 			const hls = new Hls({
 				enableWorker: true,
 				lowLatencyMode: false,
+				preserveManualLevelOnError: true,
+
 			});
 
 			hlsRef.current = hls;
 			hls.loadSource(hlsSourceUrl);
 			hls.attachMedia(video);
+
+			// Force highest quality variant
+			hls.on(Hls.Events.MANIFEST_PARSED, () => {
+				hls.loadLevel = hls.levels.length - 1; // not currentLevel
+
+			});
+
 
 			// Handle HLS errors
 			hls.on(Hls.Events.ERROR, (event, data) => {
