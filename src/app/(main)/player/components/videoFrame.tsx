@@ -3,11 +3,14 @@
 import { useVideoPlayer } from '../hooks/useVideoPlayer';
 import ControlBar from './controlBar';
 import ProgressBar from './progressBar';
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import { useSearch } from '@/components/providers/searchProvider';
 import { getVideos } from '@/lib/db/videos';
 import { dbVideoData } from '@/types/video';
 import { useRouter } from 'next/navigation';
+import VideoStepper, { ActionTimeStamps } from '@/components/stepper/default';
+import { useVideoStepSync } from '../hooks/useVideoStepSync';
+import { sortSteps } from '../utils';
 
 interface VideoFrameProps {
   videoSrcMp4?: string;
@@ -15,6 +18,7 @@ interface VideoFrameProps {
   hlsSourceUrl?: string;
   title?: string;
   currentVideoId: string
+  actionTimeStamps: ActionTimeStamps
 }
 
 export default function VideoFrame({
@@ -22,7 +26,8 @@ export default function VideoFrame({
   videoSrcWebm,
   hlsSourceUrl,
   title,
-  currentVideoId
+  currentVideoId,
+  actionTimeStamps
 }: VideoFrameProps) {
   const {
     videoRef,
@@ -34,6 +39,12 @@ export default function VideoFrame({
     restartVideo,
     togglePlayPause,
   } = useVideoPlayer(hlsSourceUrl);
+
+  const sortedSteps = useMemo(
+    () => sortSteps(actionTimeStamps),
+    [actionTimeStamps]
+  );
+  const currentStepIdx = useVideoStepSync(videoRef, sortedSteps)
 
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const searchOutBoxRef = useRef<HTMLDivElement>(null)
@@ -63,7 +74,7 @@ export default function VideoFrame({
   useEffect(() => {
     async function fetchVideo() {
       const videoData = await getVideos()
-      console.log(videoData)
+      //console.log(videoData)
       setVideoDataArray(videoData)
     }
     fetchVideo()
@@ -105,6 +116,12 @@ export default function VideoFrame({
         </div>
       }
 
+      {actionTimeStamps && (
+        <VideoStepper
+          steps={sortedSteps}
+          currentStepIndex={currentStepIdx}
+        />
+      )}
       {title && (
         <h4 className="text-lg antialiased font-medium tracking-tighter py-2 mb-2 text-center text-gray-600">
           {title}
@@ -112,7 +129,6 @@ export default function VideoFrame({
       )}
 
 
-      {/*<div className={`relative w-full h-full ${isLoading ? 'aspect-video' : 'aspect-auto'}`}>*/}
       <div className="relative w-full h-[500px]">
         {
 

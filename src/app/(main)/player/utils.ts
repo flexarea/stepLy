@@ -1,5 +1,7 @@
 // calclate coordinate of clamp upn click during seeking
 
+import { ActionTimeStamps } from "@/components/stepper/default";
+
 export const clamp = (
 	min: number,
 	max: number,
@@ -35,3 +37,9 @@ export const safePlay = async (video: HTMLVideoElement) => {
 		}
 	}
 };
+
+export const sortSteps = (currentVideo: ActionTimeStamps) => {
+	return Object.entries(currentVideo)
+		.map(([time, desc]) => ({ timestamp: Number(time), description: desc }))
+		.sort((a, b) => a.timestamp - b.timestamp)
+}

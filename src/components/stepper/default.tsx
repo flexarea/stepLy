@@ -1,3 +1,4 @@
+import { sortSteps } from '@/app/(main)/player/utils';
 import {
   Stepper,
   StepperContent,
@@ -11,8 +12,20 @@ import {
 
 export type ActionTimeStamps = Readonly<Record<number, string>>
 
-type Props = { actionTimestamps: ActionTimeStamps }
 
+type Step = {
+  timestamp: number;
+  description: string;
+};
+
+type Props = {
+  steps: Step[];
+  currentStepIndex: number;
+};
+
+
+/*
+ *
 const steps = {
   7: "On the left sidebar, select People",
   14: "Under directory option, select Go to Groups",
@@ -20,25 +33,35 @@ const steps = {
   29: "Fill out your new group information",
   36: "Select Create"
 }
+ * */
 
-export default function VideoStepper({ actionTimestamps }: Props) {
+export default function VideoStepper({ steps, currentStepIndex }: Props) {
+
+
   return (
-    <Stepper defaultValue={1} className="space-y-8 pt-6">
+    <Stepper value={currentStepIndex + 1} className="space-y-8 pt-6">
       <StepperNav className='flex justify-center'>
-        {Object.entries(steps).map(([time, content], index) => (
-          <StepperItem key={index} step={index + 1}>
+        {steps.map((step, index) => (
+          <StepperItem key={step.timestamp} step={index + 1}>
             <StepperTrigger>
               <StepperIndicator>{index + 1}</StepperIndicator>
             </StepperTrigger>
-            {Object.keys(steps).length > index + 1 && <StepperSeparator className="h-px w-[50px] group-data-[state=completed]/step:bg-primary" />}
+            {steps.length - 1 > index && <StepperSeparator className="h-px w-[50px] group-data-[state=completed]/step:bg-primary" />}
           </StepperItem>
         ))}
       </StepperNav>
 
       <StepperPanel className="text-sm">
-        {Object.entries(steps).map(([time, content], index) => (
-          <StepperContent key={index} value={index + 1} className="flex items-center justify-center">
-            {content}
+        {steps.map((step, index) => (
+          <StepperContent key={step.timestamp} value={index + 1}
+            className="flex items-center justify-center"
+          >
+            <div
+              key={step.description}
+              className="animate-in fade-in duration-700 text-[#4a5568]"
+            >
+              {step.description}
+            </div>
           </StepperContent>
         ))}
       </StepperPanel>
