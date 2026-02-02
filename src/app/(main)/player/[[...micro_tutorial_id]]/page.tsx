@@ -7,8 +7,7 @@ import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { dbVideoData } from '@/types/video';
 import { Spinner } from '@/components/ui/spinner';
-import VideoStepper from '@/components/stepper/default';
-import { ActionTimeStamps } from '@/components/stepper/default';
+import { ActionTimeStamps } from '@/types/video';
 
 const constantVideoId = "69d28323-8282-42ec-ae2a-a33d1fac5f70"
 

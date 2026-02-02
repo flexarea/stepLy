@@ -8,7 +8,8 @@ import { useSearch } from '@/components/providers/searchProvider';
 import { getVideos } from '@/lib/db/videos';
 import { dbVideoData } from '@/types/video';
 import { useRouter } from 'next/navigation';
-import VideoStepper, { ActionTimeStamps } from '@/components/stepper/default';
+import VideoStepper from '@/components/stepper/default';
+import { ActionTimeStamps } from '@/types/video';
 import { useVideoStepSync } from '../hooks/useVideoStepSync';
 import { sortSteps } from '../utils';
 

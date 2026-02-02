@@ -38,3 +38,4 @@ export type bookmarkDBResponse = {
 
 }
 
+export type ActionTimeStamps = Readonly<Record<number, string>> | null

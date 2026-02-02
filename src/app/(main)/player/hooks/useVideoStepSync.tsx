@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react'
-import { ActionTimeStamps } from '@/components/stepper/default';
 
 export function useVideoStepSync(
 	videoRef: React.RefObject<HTMLVideoElement>,
@@ -14,14 +13,18 @@ export function useVideoStepSync(
 
 		const handleTimeUpdate = () => {
 			const time = video.currentTime
+
+			if (!steps?.length) return;
+
 			const newIndex: number = steps.findIndex((s, i) => {
 				const next = steps[i + 1]
 				return time >= s.timestamp && (!next || time < next.timestamp)
 			})
 
-			if (newIndex !== -1) {
-				setCurrentStepIndex(prev => (prev !== newIndex ? newIndex : prev));
-			}
+
+			const safeIndex = newIndex === -1 ? 0 : newIndex;
+
+			setCurrentStepIndex(prev => (prev !== safeIndex ? safeIndex : prev));
 
 		}
 		video.addEventListener('timeupdate', handleTimeUpdate)

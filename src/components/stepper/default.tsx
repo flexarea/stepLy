@@ -10,8 +10,6 @@ import {
   StepperTrigger,
 } from '@/components/ui/stepper';
 
-export type ActionTimeStamps = Readonly<Record<number, string>>
-
 
 type Step = {
   timestamp: number;
