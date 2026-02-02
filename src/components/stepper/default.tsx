@@ -9,7 +9,7 @@ import {
   StepperTrigger,
 } from '@/components/ui/stepper';
 
-type ActionTimeStamps = Readonly<Record<number, string>>
+export type ActionTimeStamps = Readonly<Record<number, string>>
 
 type Props = { actionTimestamps: ActionTimeStamps }
 
