@@ -117,16 +117,17 @@ export default function VideoFrame({
         </div>
       }
 
+      {title && (
+        <h4 className="text-lg antialiased font-medium tracking-tighter py-1 text-center text-gray-600">
+          {title}
+        </h4>
+      )}
+
       {actionTimeStamps && (
         <VideoStepper
           steps={sortedSteps}
           currentStepIndex={currentStepIdx}
         />
-      )}
-      {title && (
-        <h4 className="text-lg antialiased font-medium tracking-tighter py-2 mb-2 text-center text-gray-600">
-          {title}
-        </h4>
       )}
 
 

@@ -54,7 +54,7 @@ export default function Bookmark() {
 
   return (
     <div className="w-[81.5vw] flex flex-col gap-6">
-      <h2 className="py-8">
+      <h2 className="py-8 text-xl">
         Boomark
       </h2>
       {bookmarksResult?.map((item: BookmarkResult) => (

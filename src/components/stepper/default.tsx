@@ -17,7 +17,7 @@ type Step = {
 };
 
 type Props = {
-  steps: Step[];
+  steps: Step[] | undefined;
   currentStepIndex: number;
 };
 
@@ -35,11 +35,10 @@ const steps = {
 
 export default function VideoStepper({ steps, currentStepIndex }: Props) {
 
-
   return (
-    <Stepper value={currentStepIndex + 1} className="space-y-8 pt-6">
+    <Stepper value={currentStepIndex + 1} className="space-y-4 pt-6 mb-4">
       <StepperNav className='flex justify-center'>
-        {steps.map((step, index) => (
+        {steps?.map((step, index) => (
           <StepperItem key={step.timestamp} step={index + 1}>
             <StepperTrigger>
               <StepperIndicator>{index + 1}</StepperIndicator>
@@ -50,7 +49,7 @@ export default function VideoStepper({ steps, currentStepIndex }: Props) {
       </StepperNav>
 
       <StepperPanel className="text-sm">
-        {steps.map((step, index) => (
+        {steps?.map((step, index) => (
           <StepperContent key={step.timestamp} value={index + 1}
             className="flex items-center justify-center"
           >

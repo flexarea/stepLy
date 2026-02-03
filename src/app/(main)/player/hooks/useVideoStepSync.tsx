@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 
 export function useVideoStepSync(
 	videoRef: React.RefObject<HTMLVideoElement>,
-	steps: { timestamp: number, description: string }[]
+	steps: { timestamp: number, description: string }[] | undefined
 ) {
 	const [currentStepIndex, setCurrentStepIndex] = useState<number>(0);
 
