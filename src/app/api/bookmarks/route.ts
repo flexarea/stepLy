@@ -62,9 +62,9 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const newBookmarkVideo: bookmarkData = { 
-      user_id: session.user.id, 
-      video_id: body.data.video_id 
+    const newBookmarkVideo: bookmarkData = {
+      user_id: session.user.id,
+      video_id: body.data.video_id
     };
 
     const { data, error } = await supabaseAdmin
@@ -82,7 +82,8 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    return NextResponse.json({ success: true, data }, { status: 200 });
+    return NextResponse.json({ success: true, message: "Video Bookmarked successfully" }, { status: 200 });
+
   } catch (error) {
     if (process.env.NODE_ENV === "development") {
       console.error("Error in bookmarks API:", error);
@@ -91,5 +92,47 @@ export async function POST(request: NextRequest) {
       { success: false, message: "Internal server error", status: 500 },
       { status: 500 }
     );
+  }
+}
+
+export async function DELETE(request: NextResponse) {
+  try {
+    const body = await request.json();
+
+    const session = await getServerSession(authOptions)
+
+    if (!session?.user?.id) {
+      return NextResponse.json(
+        { success: false, message: "Unauthorized", status: 401 },
+        { status: 401 }
+      );
+    }
+
+    if (!body?.data?.video_id) {
+      return NextResponse.json(
+        { success: false, message: "video_id is required", status: 400 },
+        { status: 400 }
+      );
+    }
+
+    const { data, error } = await supabaseAdmin
+      .from('bookmarks')
+      .delete()
+      .eq('video_id', body.data.video_id)
+
+    if (error) {
+      if (process.env.NODE_ENV === "development") {
+        console.error("Error inserting bookmark:", error);
+      }
+      return NextResponse.json(
+        { success: false, message: "Failed to create bookmark", status: 500, error },
+        { status: 500 }
+      );
+    }
+    return NextResponse.json({ success: true, data }, { status: 200 })
+
+
+  } catch (error) {
+    console.error("Error occur while attempting to delete bookmark", error)
   }
 }

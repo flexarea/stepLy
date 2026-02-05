@@ -6,6 +6,8 @@ import { redirect } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import { bookmarkDBResponse } from '@/types/video';
 import { ApiResponse } from '@/types/api';
+import { apiFetch } from '@/lib/api/client';
+import { json } from 'stream/consumers';
 
 type ControlBarProps = {
   onAction: () => void
@@ -60,23 +62,24 @@ const ControlBar = ({ onAction, handlePause, pauseFlag, currentVideoId }: Contro
     if (status === "unauthenticated") {
       redirect('/login?callbackUrl=/');
     }
+
     const videoToBookmark = { video_id: currentVideoId }
 
+    const httpMethod = bookmarked ? "DELETE" : "POST"
+
     try {
-      const response = await fetch("/api/bookmarks", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
+
+      /*
+       * TODO: create/specify type for result 
+       * */
+
+      const result = await apiFetch<any>('/api/bookmarks', {
+        method: httpMethod,
         body: JSON.stringify({ data: videoToBookmark })
-      })
-
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-
-      const result = await response.json();
+      });
 
       if (result.success) {
-        setbookmarked(true);
+        setbookmarked(!bookmarked);
       } else {
         throw new Error(result.message || 'Failed to bookmark video');
       }
@@ -104,7 +107,10 @@ const ControlBar = ({ onAction, handlePause, pauseFlag, currentVideoId }: Contro
       >
         <RotateCcw className='w-4 h-4' />
       </button>
+
       {/*TODO: remove from bookmark when clicked again*/}
+
+      {/*Bookmarks Logic*/}
       <button
         className="p-2 hover:bg-gray-100 rounded-full transition-colors duration-200"
         title="Bookmark video"
