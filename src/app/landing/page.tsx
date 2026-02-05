@@ -44,9 +44,7 @@ export default function TutorialLandingPage() {
             Master Any Software with Step-by-Step Guidance
           </h1>
           <p className="text-xl text-gray-600 mb-8 leading-relaxed">
-            Interactive tutorials that guide you through complex software
-            workflows with precision and clarity. Learn faster, retain more, and
-            build confidence with every step.
+            {"Interactive tutorials that guide you through complex software workflows with precision and clarity. Learn faster, retain more, and build confidence with every step."}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button className="bg-blue-600 text-white px-8 py-4 rounded-lg hover:bg-blue-700 transition-colors text-lg font-medium">
@@ -107,8 +105,7 @@ export default function TutorialLandingPage() {
                 Proven Results
               </h3>
               <p className="text-gray-600 leading-relaxed">
-                Join thousands who've mastered complex software with our
-                step-by-step methodology.
+                {"Join thousands who've mastered complex software with our step-by-step methodology."}
               </p>
             </div>
           </div>
@@ -162,7 +159,7 @@ export default function TutorialLandingPage() {
                 Master & Apply
               </h3>
               <p className="text-gray-600 leading-relaxed">
-                Practice what you've learned and apply your new skills with
+                Practice what you&apos;ve learned and apply your new skills with
                 confidence.
               </p>
             </div>
@@ -182,8 +179,8 @@ export default function TutorialLandingPage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
               <p className="text-gray-600 mb-4 leading-relaxed">
-                "This platform transformed how I learn new software. The
-                step-by-step approach made complex workflows feel manageable."
+                &quot;This platform transformed how I learn new software. The
+                step-by-step approach made complex workflows feel manageable.&quot;
               </p>
               <div className="flex items-center">
                 <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-3">
@@ -198,8 +195,8 @@ export default function TutorialLandingPage() {
 
             <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
               <p className="text-gray-600 mb-4 leading-relaxed">
-                "I went from complete beginner to confident user in just a few
-                sessions. The interactive guidance is incredible."
+                &quot;I went from complete beginner to confident user in just a few
+                sessions. The interactive guidance is incredible.&quot;
               </p>
               <div className="flex items-center">
                 <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-3">
@@ -214,8 +211,8 @@ export default function TutorialLandingPage() {
 
             <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
               <p className="text-gray-600 mb-4 leading-relaxed">
-                "Finally, a learning platform that doesn't overwhelm. Each step
-                builds naturally on the previous one."
+                &quot;Finally, a learning platform that doesn&apos;t overwhelm. Each step
+                builds naturally on the previous one.&quot;
               </p>
               <div className="flex items-center">
                 <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-3">
