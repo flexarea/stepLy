@@ -6,13 +6,13 @@ export const apiFetch = async <T>(
     ...options,
     headers: {
       "Content-Type": "application/json",
-      ...options?.headers
-    }
-  })
+      ...options?.headers,
+    },
+  });
 
   if (!res.ok) {
     throw new Error(`API error! status: ${res.status}`);
   }
 
-  return res.json() as Promise<T>
-}
+  return res.json() as Promise<T>;
+};

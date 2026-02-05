@@ -1,38 +1,36 @@
-"use client"
+"use client";
 
-import HelpMenu from '@/components/helper-menu';
-import VideoFrame from '../components/videoFrame';
-import { supabaseClient } from '@/lib/client';
-import { useParams } from 'next/navigation';
-import { useEffect, useState } from 'react';
-import { dbVideoData } from '@/types/video';
-import { Spinner } from '@/components/ui/spinner';
-import { ActionTimeStamps } from '@/types/video';
+import HelpMenu from "@/components/helper-menu";
+import VideoFrame from "../components/videoFrame";
+import { supabaseClient } from "@/lib/client";
+import { useParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import { dbVideoData } from "@/types/video";
+import { Spinner } from "@/components/ui/spinner";
+import { ActionTimeStamps } from "@/types/video";
 
-const constantVideoId = "69d28323-8282-42ec-ae2a-a33d1fac5f70"
+const constantVideoId = "69d28323-8282-42ec-ae2a-a33d1fac5f70";
 
 export default function PlayerInterface() {
-  const param = useParams()
+  const param = useParams();
 
-  const [video, setVideo] = useState<dbVideoData | null>(null)
+  const [video, setVideo] = useState<dbVideoData | null>(null);
 
   useEffect(() => {
     async function fetchData() {
-
       const { data, error } = await supabaseClient
         .from("videos")
         .select("*")
         .eq("id", param.micro_tutorial_id ?? constantVideoId)
         .maybeSingle();
       if (error) {
-        setVideo(null)
+        setVideo(null);
       }
-      setVideo(data)
+      setVideo(data);
     }
 
     fetchData();
-
-  }, [])
+  }, []);
 
   if (!video) {
     return <Spinner />;

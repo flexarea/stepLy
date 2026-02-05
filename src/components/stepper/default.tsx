@@ -1,4 +1,4 @@
-import { sortSteps } from '@/app/(main)/player/utils';
+import { sortSteps } from "@/app/(main)/player/utils";
 import {
   Stepper,
   StepperContent,
@@ -8,8 +8,7 @@ import {
   StepperPanel,
   StepperSeparator,
   StepperTrigger,
-} from '@/components/ui/stepper';
-
+} from "@/components/ui/stepper";
 
 type Step = {
   timestamp: number;
@@ -20,7 +19,6 @@ type Props = {
   steps: Step[] | undefined;
   currentStepIndex: number;
 };
-
 
 /*
  *
@@ -34,23 +32,26 @@ const steps = {
  * */
 
 export default function VideoStepper({ steps, currentStepIndex }: Props) {
-
   return (
     <Stepper value={currentStepIndex + 1} className="space-y-4 pt-6 mb-4">
-      <StepperNav className='flex justify-center'>
+      <StepperNav className="flex justify-center">
         {steps?.map((step, index) => (
           <StepperItem key={step.timestamp} step={index + 1}>
             <StepperTrigger>
               <StepperIndicator>{index + 1}</StepperIndicator>
             </StepperTrigger>
-            {steps.length - 1 > index && <StepperSeparator className="h-px w-[50px] group-data-[state=completed]/step:bg-primary" />}
+            {steps.length - 1 > index && (
+              <StepperSeparator className="h-px w-[50px] group-data-[state=completed]/step:bg-primary" />
+            )}
           </StepperItem>
         ))}
       </StepperNav>
 
       <StepperPanel className="text-sm">
         {steps?.map((step, index) => (
-          <StepperContent key={step.timestamp} value={index + 1}
+          <StepperContent
+            key={step.timestamp}
+            value={index + 1}
             className="flex items-center justify-center"
           >
             <div

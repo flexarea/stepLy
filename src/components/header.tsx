@@ -1,10 +1,10 @@
-"use client"
-import Link from 'next/link'
+"use client";
+import Link from "next/link";
 
-import FeedbackButton from './feedback-button'
-import HeaderMenu from './header-menu'
-import AvatarMenu from './avatar-menu'
-import SearchVideo from './inputs/searchVideo'
+import FeedbackButton from "./feedback-button";
+import HeaderMenu from "./header-menu";
+import AvatarMenu from "./avatar-menu";
+import SearchVideo from "./inputs/searchVideo";
 
 export default function Header() {
   return (
@@ -13,9 +13,7 @@ export default function Header() {
         <div className="flex items-center justify-between">
           {/* Left side: Feedback button and title */}
           <div className="flex items-center space-x-4">
-            <Link
-              href={"/player"}
-            >
+            <Link href={"/player"}>
               <h1 className="text-2xl text-black font-bold tracking-tight">
                 stepLy
               </h1>
@@ -36,5 +34,5 @@ export default function Header() {
         </div>
       </div>
     </div>
-  )
+  );
 }

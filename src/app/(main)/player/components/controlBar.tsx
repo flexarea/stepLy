@@ -1,33 +1,41 @@
-'use client'
+"use client";
 
-import { RotateCcw, Bookmark, Pause, Play } from 'lucide-react';
-import { useSession } from 'next-auth/react';
-import { redirect } from 'next/navigation';
-import { useState, useEffect } from 'react';
-import { bookmarkDBResponse } from '@/types/video';
-import { ApiResponse } from '@/types/api';
-import { apiFetch } from '@/lib/api/client';
-import { json } from 'stream/consumers';
+import { RotateCcw, Bookmark, Pause, Play } from "lucide-react";
+import { useSession } from "next-auth/react";
+import { redirect } from "next/navigation";
+import { useState, useEffect } from "react";
+import { bookmarkDBResponse } from "@/types/video";
+import { ApiResponse } from "@/types/api";
+import { apiFetch } from "@/lib/api/client";
+import { json } from "stream/consumers";
 
 type ControlBarProps = {
-  onAction: () => void
-  handlePause: () => void
-  pauseFlag: boolean
-  currentVideoId: string
-}
+  onAction: () => void;
+  handlePause: () => void;
+  pauseFlag: boolean;
+  currentVideoId: string;
+};
 
+const tempVideoPlaceHolderId = "1b7d90ff-9cc9-4f38-9e14-f76b60ba2b88";
 
-const tempVideoPlaceHolderId = "1b7d90ff-9cc9-4f38-9e14-f76b60ba2b88"
+const ControlBar = ({
+  onAction,
+  handlePause,
+  pauseFlag,
+  currentVideoId,
+}: ControlBarProps) => {
+  const { data: session, status } = useSession();
+  const [bookmarked, setbookmarked] = useState<boolean>(false);
 
-const ControlBar = ({ onAction, handlePause, pauseFlag, currentVideoId }: ControlBarProps) => {
-
-  const { data: session, status } = useSession()
-  const [bookmarked, setbookmarked] = useState<boolean>(false)
-
-  const checkBookmarkResults = (dbBookmarkResults: bookmarkDBResponse[] | null): boolean => {
+  const checkBookmarkResults = (
+    dbBookmarkResults: bookmarkDBResponse[] | null
+  ): boolean => {
     if (!dbBookmarkResults) return false;
-    return dbBookmarkResults.some(bookmark => bookmark.video_id === (currentVideoId ?? tempVideoPlaceHolderId));
-  }
+    return dbBookmarkResults.some(
+      (bookmark) =>
+        bookmark.video_id === (currentVideoId ?? tempVideoPlaceHolderId)
+    );
+  };
 
   //check if video is bookmarked
   useEffect(() => {
@@ -49,63 +57,63 @@ const ControlBar = ({ onAction, handlePause, pauseFlag, currentVideoId }: Contro
           setbookmarked(isBookmarked);
         }
       } catch (error) {
-        console.error('Error fetching bookmark status:', error);
+        console.error("Error fetching bookmark status:", error);
       }
     }
 
     if (status === "authenticated" && currentVideoId) {
       fetchBookmark();
     }
-  }, [status, currentVideoId])
+  }, [status, currentVideoId]);
 
   const handleBookMark = async () => {
     if (status === "unauthenticated") {
-      redirect('/login?callbackUrl=/');
+      redirect("/login?callbackUrl=/");
     }
 
-    const videoToBookmark = { video_id: currentVideoId }
+    const videoToBookmark = { video_id: currentVideoId };
 
-    const httpMethod = bookmarked ? "DELETE" : "POST"
+    const httpMethod = bookmarked ? "DELETE" : "POST";
 
     try {
-
       /*
-       * TODO: create/specify type for result 
+       * TODO: create/specify type for result
        * */
 
-      const result = await apiFetch<any>('/api/bookmarks', {
+      const result = await apiFetch<any>("/api/bookmarks", {
         method: httpMethod,
-        body: JSON.stringify({ data: videoToBookmark })
+        body: JSON.stringify({ data: videoToBookmark }),
       });
 
       if (result.success) {
         setbookmarked(!bookmarked);
       } else {
-        throw new Error(result.message || 'Failed to bookmark video');
+        throw new Error(result.message || "Failed to bookmark video");
       }
     } catch (error) {
-      console.error('Error bookmarking video:', error);
+      console.error("Error bookmarking video:", error);
     }
-  }
+  };
 
   return (
-    <div className='flex justify-center w-full'>
+    <div className="flex justify-center w-full">
       <button
         className="p-2 hover:bg-gray-100 rounded-full transition-colors duration-200"
         title="Pause video"
         onClick={handlePause}
       >
-        {pauseFlag ?
-          <Play className='w-4 h-4' /> :
-          <Pause className='w-4 h-4' />
-        }
+        {pauseFlag ? (
+          <Play className="w-4 h-4" />
+        ) : (
+          <Pause className="w-4 h-4" />
+        )}
       </button>
       <button
         onClick={onAction}
         className="p-2 hover:bg-gray-100 rounded-full transition-colors duration-200"
         title="Restart video"
       >
-        <RotateCcw className='w-4 h-4' />
+        <RotateCcw className="w-4 h-4" />
       </button>
 
       {/*TODO: remove from bookmark when clicked again*/}
@@ -123,7 +131,7 @@ const ControlBar = ({ onAction, handlePause, pauseFlag, currentVideoId }: Contro
         />
       </button>
     </div>
-  )
-}
+  );
+};
 
 export default ControlBar;

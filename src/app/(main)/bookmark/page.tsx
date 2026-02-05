@@ -1,13 +1,13 @@
-'use client'
+"use client";
 
-import BookMarkCard from "./components/BookMarkCard"
-import { BookMarkCardProp } from "./components/BookMarkCard"
-import { redirect } from "next/navigation"
-import { useSession } from "next-auth/react"
-import { useState, useEffect } from "react"
-import { Session } from "next-auth"
-import { useRouter } from "next/navigation"
-import { ApiResponse } from "@/types/api"
+import BookMarkCard from "./components/BookMarkCard";
+import { BookMarkCardProp } from "./components/BookMarkCard";
+import { redirect } from "next/navigation";
+import { useSession } from "next-auth/react";
+import { useState, useEffect } from "react";
+import { Session } from "next-auth";
+import { useRouter } from "next/navigation";
+import { ApiResponse } from "@/types/api";
 
 type BookmarkResult = {
   video_id: string;
@@ -15,48 +15,44 @@ type BookmarkResult = {
     video_title: string;
     id: string;
   };
-}
-
+};
 
 export default function Bookmark() {
+  const [sessionData, setSessionData] = useState<Session | null>();
+  const [bookmarksResult, setbookmarkResult] = useState<
+    BookmarkResult[] | null
+  >([]);
 
-  const [sessionData, setSessionData] = useState<Session | null>()
-  const [bookmarksResult, setbookmarkResult] = useState<BookmarkResult[] | null>([])
-
-  const { data: session, status } = useSession()
-  const router = useRouter()
+  const { data: session, status } = useSession();
+  const router = useRouter();
 
   useEffect(() => {
     if (!session) {
-      redirect('/login?callbackUrl=/bookmark');
+      redirect("/login?callbackUrl=/bookmark");
     } else {
-      setSessionData(session)
+      setSessionData(session);
     }
-  }, [])
-
+  }, []);
 
   useEffect(() => {
     async function fetchData() {
       try {
-        const response = await fetch('/api/bookmarks');
+        const response = await fetch("/api/bookmarks");
         const result: ApiResponse = await response.json();
-        setbookmarkResult(result.data)
+        setbookmarkResult(result.data);
       } catch (error) {
-        console.error('Error fetching bookmarks:', error);
+        console.error("Error fetching bookmarks:", error);
       }
     }
 
     if (sessionData) {
       fetchData();
     }
-  }, [sessionData])
-
+  }, [sessionData]);
 
   return (
     <div className="w-[81.5vw] flex flex-col gap-6">
-      <h2 className="py-8 text-xl">
-        Boomark
-      </h2>
+      <h2 className="py-8 text-xl">Boomark</h2>
       {bookmarksResult?.map((item: BookmarkResult) => (
         <BookMarkCard
           key={item.video_id}
@@ -66,6 +62,5 @@ export default function Bookmark() {
         />
       ))}
     </div>
-  )
+  );
 }
-

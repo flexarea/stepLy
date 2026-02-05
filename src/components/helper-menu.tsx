@@ -1,32 +1,40 @@
-"use client"
+"use client";
 
-import { useState, useRef, useEffect } from "react"
-import { HelpCircle, Building2, MessageCircle, BookOpen, FileText, Shield, ScrollText } from "lucide-react"
+import { useState, useRef, useEffect } from "react";
+import {
+  HelpCircle,
+  Building2,
+  MessageCircle,
+  BookOpen,
+  FileText,
+  Shield,
+  ScrollText,
+} from "lucide-react";
 
 export default function HelpMenu() {
-  const [isOpen, setIsOpen] = useState(false)
-  const menuRef = useRef<HTMLDivElement>(null)
+  const [isOpen, setIsOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
-        setIsOpen(false)
+        setIsOpen(false);
       }
-    }
+    };
 
     if (isOpen) {
-      document.addEventListener("mousedown", handleClickOutside)
+      document.addEventListener("mousedown", handleClickOutside);
     }
 
     return () => {
-      document.removeEventListener("mousedown", handleClickOutside)
-    }
-  }, [isOpen])
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [isOpen]);
 
   const handleMenuClick = (action: string) => {
-    console.log(`${action} clicked`)
-    setIsOpen(false)
-  }
+    console.log(`${action} clicked`);
+    setIsOpen(false);
+  };
 
   return (
     <div className="fixed bottom-6 right-6 z-50" ref={menuRef}>
@@ -97,6 +105,5 @@ export default function HelpMenu() {
         </div>
       )}
     </div>
-  )
+  );
 }
-

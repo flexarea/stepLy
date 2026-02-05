@@ -1,25 +1,25 @@
-'use client';
+"use client";
 
-import { useVideoPlayer } from '../hooks/useVideoPlayer';
-import ControlBar from './controlBar';
-import ProgressBar from './progressBar';
-import { useState, useEffect, useRef, useMemo } from 'react';
-import { useSearch } from '@/components/providers/searchProvider';
-import { getVideos } from '@/lib/db/videos';
-import { dbVideoData } from '@/types/video';
-import { useRouter } from 'next/navigation';
-import VideoStepper from '@/components/stepper/default';
-import { ActionTimeStamps } from '@/types/video';
-import { useVideoStepSync } from '../hooks/useVideoStepSync';
-import { sortSteps } from '../utils';
+import { useVideoPlayer } from "../hooks/useVideoPlayer";
+import ControlBar from "./controlBar";
+import ProgressBar from "./progressBar";
+import { useState, useEffect, useRef, useMemo } from "react";
+import { useSearch } from "@/components/providers/searchProvider";
+import { getVideos } from "@/lib/db/videos";
+import { dbVideoData } from "@/types/video";
+import { useRouter } from "next/navigation";
+import VideoStepper from "@/components/stepper/default";
+import { ActionTimeStamps } from "@/types/video";
+import { useVideoStepSync } from "../hooks/useVideoStepSync";
+import { sortSteps } from "../utils";
 
 interface VideoFrameProps {
   videoSrcMp4?: string;
   videoSrcWebm?: string;
   hlsSourceUrl?: string;
   title?: string;
-  currentVideoId: string
-  actionTimeStamps: ActionTimeStamps
+  currentVideoId: string;
+  actionTimeStamps: ActionTimeStamps;
 }
 
 export default function VideoFrame({
@@ -28,7 +28,7 @@ export default function VideoFrame({
   hlsSourceUrl,
   title,
   currentVideoId,
-  actionTimeStamps
+  actionTimeStamps,
 }: VideoFrameProps) {
   const {
     videoRef,
@@ -45,77 +45,80 @@ export default function VideoFrame({
     () => sortSteps(actionTimeStamps),
     [actionTimeStamps]
   );
-  const currentStepIdx = useVideoStepSync(videoRef, sortedSteps)
+  const currentStepIdx = useVideoStepSync(videoRef, sortedSteps);
 
   const [isLoading, setIsLoading] = useState<boolean>(true);
-  const searchOutBoxRef = useRef<HTMLDivElement>(null)
-  const [isOpen, setIsOpen] = useState<boolean>(false)
-  const [videoDataArray, setVideoDataArray] = useState<any>([])
-  const [filteredVideoArray, setFilteredVideo] = useState<dbVideoData[]>([])
-  const { searchQuery, setSearchQuery } = useSearch()
-  const router = useRouter()
+  const searchOutBoxRef = useRef<HTMLDivElement>(null);
+  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [videoDataArray, setVideoDataArray] = useState<any>([]);
+  const [filteredVideoArray, setFilteredVideo] = useState<dbVideoData[]>([]);
+  const { searchQuery, setSearchQuery } = useSearch();
+  const router = useRouter();
 
   const handleResultClick = (videoObject: dbVideoData) => {
-    setSearchQuery("")
-    setIsOpen(false)
-    router.push(`/player/${videoObject.id}`)
-  }
+    setSearchQuery("");
+    setIsOpen(false);
+    router.push(`/player/${videoObject.id}`);
+  };
 
   const handleSearch = (videoList: dbVideoData[], searchQuery: string) => {
     const matchQuery = videoList.filter((item: dbVideoData) => {
-      return (
-        item.video_title
-          .toLowerCase()
-          .includes(searchQuery.toLowerCase())
-      )
-    })
-    return matchQuery
-  }
+      return item.video_title.toLowerCase().includes(searchQuery.toLowerCase());
+    });
+    return matchQuery;
+  };
 
   useEffect(() => {
     async function fetchVideo() {
-      const videoData = await getVideos()
+      const videoData = await getVideos();
       //console.log(videoData)
-      setVideoDataArray(videoData)
+      setVideoDataArray(videoData);
     }
-    fetchVideo()
-  }, [])
+    fetchVideo();
+  }, []);
 
   useEffect(() => {
     if (searchQuery && searchQuery.trim()) {
-      setIsOpen(true)
-      setFilteredVideo(handleSearch(videoDataArray, searchQuery))
+      setIsOpen(true);
+      setFilteredVideo(handleSearch(videoDataArray, searchQuery));
     }
-  }, [searchQuery])
+  }, [searchQuery]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (searchOutBoxRef.current && !searchOutBoxRef.current.contains(event.target as Node)) {
-        setIsOpen(false)
+      if (
+        searchOutBoxRef.current &&
+        !searchOutBoxRef.current.contains(event.target as Node)
+      ) {
+        setIsOpen(false);
       }
-    }
+    };
 
-    document.addEventListener("mousedown", handleClickOutside)
-    return () => document.removeEventListener("mousedown", handleClickOutside)
-  }, [])
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   return (
     <div className="py-3 max-h-[400px] max-w-3xl w-full">
       {/*
         TODO: add search query result
       */}
-      {isOpen &&
-        <div className="flex flex-col items-center absolute left-[54%] w-[457px] h-[300px] bg-white/100 rounded-lg shadow-lg border z-50 -translate-x-1/2 overflow-auto" ref={searchOutBoxRef}>
+      {isOpen && (
+        <div
+          className="flex flex-col items-center absolute left-[54%] w-[457px] h-[300px] bg-white/100 rounded-lg shadow-lg border z-50 -translate-x-1/2 overflow-auto"
+          ref={searchOutBoxRef}
+        >
           {filteredVideoArray.map((filteredVideo, index) => (
-            <button key={index} className="py-3 w-full hover:bg-[oklch(96.7%_0.003_264.542)]"
+            <button
+              key={index}
+              className="py-3 w-full hover:bg-[oklch(96.7%_0.003_264.542)]"
               onClick={() => handleResultClick(filteredVideo)}
             >
               {filteredVideo.video_title}
             </button>
-          ))
-          }
+          ))}
         </div>
-      }
+      )}
 
       {title && (
         <h4 className="text-lg antialiased font-medium tracking-tighter py-1 text-center text-gray-600">
@@ -124,19 +127,13 @@ export default function VideoFrame({
       )}
 
       {actionTimeStamps && (
-        <VideoStepper
-          steps={sortedSteps}
-          currentStepIndex={currentStepIdx}
-        />
+        <VideoStepper steps={sortedSteps} currentStepIndex={currentStepIdx} />
       )}
 
-
       <div className="relative w-full h-[500px]">
-        {
-
-          isLoading &&
+        {isLoading && (
           <div className="absolute inset-0 bg-gray-200 animate-pulse rounded-lg" />
-        }
+        )}
 
         <video
           ref={videoRef}
