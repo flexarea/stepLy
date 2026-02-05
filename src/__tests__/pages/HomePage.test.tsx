@@ -2,14 +2,12 @@
 
 import { render, screen } from "@testing-library/react";
 
-import HomePage from "@/app/page";
+import VideoFrame from "@/app/(main)/player/components/videoFrame";
 
 describe("Homepage", () => {
   it("renders the Components", () => {
-    render(<HomePage />);
-
+    render(<VideoFrame />);
     const heading = screen.getByText(/A starter for Next.js/i);
-
     expect(heading).toBeInTheDocument();
   });
 });

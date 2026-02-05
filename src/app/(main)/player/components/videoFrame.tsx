@@ -151,7 +151,7 @@ export default function VideoFrame({
               {videoSrcWebm && <source src={videoSrcWebm} type="video/webm" />}
             </>
           )}
-          <p>Your browser doesn't support video playback.</p>
+          <p>{"Your browser doesn't support video playback."}</p>
         </video>
       </div>
 
