@@ -12,16 +12,20 @@
 ```
 
 # Install dependencies
+
 npm install
 
 # Upload a video (make sure test.mp4 is in the same folder)
+
 pnpm upload public/videos/forgetwifi.mp4 "How to forget WiFi"
+
 ```
 
 ## Step 5: Get Your HLS URL
 
 After successful upload, the script will output:
 ```
+
 Upload successful!
 
 Video ID: abc123xyz789

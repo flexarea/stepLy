@@ -1,15 +1,15 @@
-"use client"
+"use client";
 
-import type React from "react"
+import type React from "react";
 
-import { useState, useRef, useEffect } from "react"
-import { MessageSquare, Bug, Lightbulb, X } from "lucide-react"
-import { createPortal } from "react-dom"
+import { useState, useRef, useEffect } from "react";
+import { MessageSquare, Bug, Lightbulb, X } from "lucide-react";
+import { createPortal } from "react-dom";
 
 interface FeedbackPopupProps {
-  isOpen: boolean
-  onClose: () => void
-  buttonRef: React.RefObject<HTMLButtonElement>
+  isOpen: boolean;
+  onClose: () => void;
+  buttonRef: React.RefObject<HTMLButtonElement>;
 }
 
 /**
@@ -17,62 +17,65 @@ interface FeedbackPopupProps {
  * Positioned as a dropdown below the feedback button
  */
 function FeedbackPopup({ isOpen, onClose, buttonRef }: FeedbackPopupProps) {
-  const [position, setPosition] = useState({ top: 0, left: 0 })
-  const [mounted, setMounted] = useState(false)
+  const [position, setPosition] = useState({ top: 0, left: 0 });
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true)
-  }, [])
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     if (isOpen && buttonRef.current) {
-      const buttonRect = buttonRef.current.getBoundingClientRect()
+      const buttonRect = buttonRef.current.getBoundingClientRect();
       setPosition({
         top: buttonRect.bottom + 8, // 8px gap below button
         left: buttonRect.left,
-      })
+      });
     }
-  }, [isOpen, buttonRef])
+  }, [isOpen, buttonRef]);
 
   useEffect(() => {
-    if (!isOpen) return
+    if (!isOpen) return;
 
     const handleClickOutside = (event: MouseEvent) => {
-      if (buttonRef.current && !buttonRef.current.contains(event.target as Node)) {
-        const popup = document.getElementById("feedback-popup")
+      if (
+        buttonRef.current &&
+        !buttonRef.current.contains(event.target as Node)
+      ) {
+        const popup = document.getElementById("feedback-popup");
         if (popup && !popup.contains(event.target as Node)) {
-          onClose()
+          onClose();
         }
       }
-    }
+    };
 
-    document.addEventListener("mousedown", handleClickOutside)
-    return () => document.removeEventListener("mousedown", handleClickOutside)
-  }, [isOpen, onClose, buttonRef])
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [isOpen, onClose, buttonRef]);
 
-  if (!isOpen || !mounted) return null
+  if (!isOpen || !mounted) return null;
 
   const handleOptionClick = (type: "issue" | "idea") => {
-    console.log(`Feedback type selected: ${type}`)
+    console.log(`Feedback type selected: ${type}`);
     // Here you would typically open a form or redirect to feedback system
-    onClose()
-  }
+    onClose();
+  };
 
   const backdrop = (
-    <div 
-      className="fixed inset-0 bg-black/50 backdrop-blur-md z-[9999]" 
+    <div
+      className="fixed inset-0 bg-black/50 backdrop-blur-md z-[9999]"
       onClick={onClose}
       style={{
-        position: 'fixed',
+        position: "fixed",
         top: 0,
         left: 0,
         right: 0,
         bottom: 0,
-        width: '100vw',
-        height: '100vh'
+        width: "100vw",
+        height: "100vh",
       }}
     />
-  )
+  );
 
   const popup = (
     <div
@@ -85,8 +88,13 @@ function FeedbackPopup({ isOpen, onClose, buttonRef }: FeedbackPopupProps) {
     >
       {/* Header with close button */}
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-lg font-semibold text-gray-900">What would you like to share?</h3>
-        <button onClick={onClose} className="text-gray-400 hover:text-gray-600 transition-colors">
+        <h3 className="text-lg font-semibold text-gray-900">
+          What would you like to share?
+        </h3>
+        <button
+          onClick={onClose}
+          className="text-gray-400 hover:text-gray-600 transition-colors"
+        >
           <X size={20} />
         </button>
       </div>
@@ -120,14 +128,14 @@ function FeedbackPopup({ isOpen, onClose, buttonRef }: FeedbackPopupProps) {
         </button>
       </div>
     </div>
-  )
+  );
 
   return (
     <>
       {createPortal(backdrop, document.body)}
       {createPortal(popup, document.body)}
     </>
-  )
+  );
 }
 
 /**
@@ -135,8 +143,8 @@ function FeedbackPopup({ isOpen, onClose, buttonRef }: FeedbackPopupProps) {
  * Styled to match Supabase's design with clean hover states
  */
 export default function FeedbackButton() {
-  const [isPopupOpen, setIsPopupOpen] = useState(false)
-  const buttonRef = useRef<HTMLButtonElement>(null)
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   return (
     <>
@@ -149,8 +157,11 @@ export default function FeedbackButton() {
         Feedback
       </button>
 
-      <FeedbackPopup isOpen={isPopupOpen} onClose={() => setIsPopupOpen(false)} buttonRef={buttonRef} />
+      <FeedbackPopup
+        isOpen={isPopupOpen}
+        onClose={() => setIsPopupOpen(false)}
+        buttonRef={buttonRef}
+      />
     </>
-  )
+  );
 }
-

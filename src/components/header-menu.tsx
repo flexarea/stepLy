@@ -1,13 +1,13 @@
-"use client"
+"use client";
 
-import type React from "react"
+import type React from "react";
 
-import { useState } from "react"
-import { Bell, Bookmark } from "lucide-react"
+import { useState } from "react";
+import { Bell, Bookmark } from "lucide-react";
 
 interface TooltipProps {
-  text: string
-  children: React.ReactNode
+  text: string;
+  children: React.ReactNode;
 }
 
 /**
@@ -15,22 +15,28 @@ interface TooltipProps {
  * Positioned above the trigger element with arrow
  */
 function Tooltip({ text, children }: TooltipProps) {
-  const [isVisible, setIsVisible] = useState(false)
+  const [isVisible, setIsVisible] = useState(false);
 
   return (
-    <div className="relative" onMouseEnter={() => setIsVisible(true)} onMouseLeave={() => setIsVisible(false)}>
+    <div
+      className="relative"
+      onMouseEnter={() => setIsVisible(true)}
+      onMouseLeave={() => setIsVisible(false)}
+    >
       {children}
 
       {/* Tooltip with arrow - positioned below the icon */}
       {isVisible && (
         <div className="absolute top-full left-1/2 transform -translate-x-1/2 mt-2 z-50">
-          <div className="bg-gray-900 text-white text-xs px-2 py-1 rounded whitespace-nowrap">{text}</div>
+          <div className="bg-gray-900 text-white text-xs px-2 py-1 rounded whitespace-nowrap">
+            {text}
+          </div>
           {/* Tooltip arrow */}
           <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-b-4 border-transparent border-b-gray-900" />
         </div>
       )}
     </div>
-  )
+  );
 }
 
 /**
@@ -39,9 +45,9 @@ function Tooltip({ text, children }: TooltipProps) {
  */
 export default function HeaderMenu() {
   const handleNotificationClick = () => {
-    console.log("Notifications clicked")
+    console.log("Notifications clicked");
     // Handle notification logic here
-  }
+  };
 
   return (
     <div className="flex items-center gap-1">
@@ -56,8 +62,6 @@ export default function HeaderMenu() {
           <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full" />
         </button>
       </Tooltip>
-
     </div>
-  )
+  );
 }
-

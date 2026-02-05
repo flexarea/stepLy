@@ -1,13 +1,12 @@
 // upload-video.js
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
-import { Upload } from 'tus-js-client';
-import dotenv from 'dotenv';
-import { recordingMetadata } from '../local/recorded_tutorials/metadata.js'
-import { promise } from 'zod';
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+import { Upload } from "tus-js-client";
+import dotenv from "dotenv";
+import { recordingMetadata } from "../local/recorded_tutorials/metadata.js";
+import { promise } from "zod";
 dotenv.config({ path: ".env.local" });
-
 
 // access current module
 const __filename = fileURLToPath(import.meta.url);
@@ -21,7 +20,9 @@ const API_TOKEN = process.env.CLOUDFLARE_API_TOKEN;
 const CUSTOMER_SUBDOMAIN = process.env.CLOUDFLARE_CUSTOMER_SUBDOMAIN;
 
 if (!ACCOUNT_ID || !API_TOKEN) {
-  console.error("Missing CLOUDFLARE_ACCOUNT_ID or CLOUDFLARE_API_TOKEN in .env file");
+  console.error(
+    "Missing CLOUDFLARE_ACCOUNT_ID or CLOUDFLARE_API_TOKEN in .env file"
+  );
   process.exit(1);
 }
 
@@ -31,10 +32,9 @@ const uploadSingleVideo = (videoData) => {
     const filePath = path.resolve(pathName, fileName);
 
     if (!fs.existsSync(filePath)) {
-      reject(new Error(`File not found: ${filePath}`))
-      return
+      reject(new Error(`File not found: ${filePath}`));
+      return;
     }
-
 
     const fileStream = fs.createReadStream(filePath);
     const fileSize = fs.statSync(filePath).size;
@@ -58,7 +58,7 @@ const uploadSingleVideo = (videoData) => {
       uploadSize: fileSize,
       onError: (error) => {
         console.error("\n Upload failed:", error.message);
-        reject(error)
+        reject(error);
       },
       onProgress: (bytesUploaded, bytesTotal) => {
         const percentage = ((bytesUploaded / bytesTotal) * 100).toFixed(2);
@@ -70,19 +70,28 @@ const uploadSingleVideo = (videoData) => {
 
         if (CUSTOMER_SUBDOMAIN) {
           console.log("\n Playback URLs:");
-          console.log(`HLS: https://${CUSTOMER_SUBDOMAIN}/${mediaId}/manifest/video.m3u8`);
-          console.log(`Thumbnail: https://${CUSTOMER_SUBDOMAIN}/${mediaId}/thumbnails/thumbnail.jpg`);
+          console.log(
+            `HLS: https://${CUSTOMER_SUBDOMAIN}/${mediaId}/manifest/video.m3u8`
+          );
+          console.log(
+            `Thumbnail: https://${CUSTOMER_SUBDOMAIN}/${mediaId}/thumbnails/thumbnail.jpg`
+          );
           console.log(`\n Copy this HLS URL to test in your player!`);
         } else {
-          console.log("\n Tip: Add CLOUDFLARE_CUSTOMER_SUBDOMAIN to .env to see playback URLs");
-          console.log("   Find it in Cloudflare dashboard → Stream → Any video URL");
+          console.log(
+            "\n Tip: Add CLOUDFLARE_CUSTOMER_SUBDOMAIN to .env to see playback URLs"
+          );
+          console.log(
+            "   Find it in Cloudflare dashboard → Stream → Any video URL"
+          );
         }
 
         console.log("\n View in dashboard:");
-        console.log(`https://dash.cloudflare.com/?to=/:account/stream/videos/${mediaId}`);
+        console.log(
+          `https://dash.cloudflare.com/?to=/:account/stream/videos/${mediaId}`
+        );
 
-        resolve({ mediaId, fileName })
-
+        resolve({ mediaId, fileName });
       },
       onAfterResponse: (req, res) => {
         return new Promise((resolve) => {
@@ -96,22 +105,21 @@ const uploadSingleVideo = (videoData) => {
     });
 
     upload.start();
-  })
-}
+  });
+};
 
 const uploadVideoBatch = async () => {
   try {
-
     for (const video of recordingMetadata) {
-      const result = await uploadSingleVideo(video)
-      console.log(`${result.fileName} ID: ${result.mediaId}`)
+      const result = await uploadSingleVideo(video);
+      console.log(`${result.fileName} ID: ${result.mediaId}`);
     }
-    console.log("\n\n==== All uploads completed ====")
+    console.log("\n\n==== All uploads completed ====");
     process.exit(0);
   } catch (error) {
-    console.log("Batch Upload Failed")
-    console.error(error)
+    console.log("Batch Upload Failed");
+    console.error(error);
     process.exit(1);
   }
-}
+};
 uploadVideoBatch();

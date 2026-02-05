@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { forwardRef } from 'react';
+import { forwardRef } from "react";
 
 interface ProgressBarProps {
   progress: number;
@@ -26,12 +26,12 @@ const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(
         </div>
         <div
           className="absolute top-1/2 transform -translate-y-1/2 w-3 h-3 bg-dark rounded-full shadow-sm group-hover:scale-125 transition-transform will-change-[left]"
-          style={{ left: `${progress}%`, marginLeft: '-6px' }}
+          style={{ left: `${progress}%`, marginLeft: "-6px" }}
         />
       </div>
     );
   }
 );
 
-ProgressBar.displayName = 'ProgressBar';
+ProgressBar.displayName = "ProgressBar";
 export default ProgressBar;
