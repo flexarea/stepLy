@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
-import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+import { authOptions } from "@/lib/auth";
 import { supabaseAdmin } from "@/lib/server";
 import { bookmarkData } from "@/types/video";
 
@@ -103,7 +103,7 @@ export async function POST(request: NextRequest) {
   }
 }
 
-export async function DELETE(request: NextResponse) {
+export async function DELETE(request: NextRequest) {
   try {
     const body = await request.json();
 

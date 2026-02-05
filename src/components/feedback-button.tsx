@@ -9,7 +9,7 @@ import { createPortal } from "react-dom";
 interface FeedbackPopupProps {
   isOpen: boolean;
   onClose: () => void;
-  buttonRef: React.RefObject<HTMLButtonElement>;
+  buttonRef: React.RefObject<HTMLButtonElement | null>;
 }
 
 /**
