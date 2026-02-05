@@ -1,5 +1,5 @@
 {
-  "name": "ts-nextjs-tailwind-starter",
+  "name": "steply",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -47,8 +47,8 @@
     "@testing-library/react": "^15.0.7",
     "@types/hls.js": "^1.0.0",
     "@types/node": "24.10.1",
-    "@types/react": "^18.3.18",
-    "@types/react-dom": "^19.1.7",
+    "@types/react": "^19.2.13",
+    "@types/react-dom": "^19.2.3",
     "@types/testing-library__jest-dom": "^5.14.9",
     "@typescript-eslint/eslint-plugin": "^5.62.0",
     "@typescript-eslint/parser": "^5.62.0",
