@@ -8,8 +8,18 @@ import { useEffect, useState } from "react";
 import { dbVideoData } from "@/types/video";
 import { Spinner } from "@/components/ui/spinner";
 import { ActionTimeStamps } from "@/types/video";
+import strict from "assert/strict";
 
-const constantVideoId = "69d28323-8282-42ec-ae2a-a33d1fac5f70";
+
+const env = process.env.NODE_ENV
+
+let constantVideoId: string;
+
+if (env === "development") {
+  constantVideoId = "69d28323-8282-42ec-ae2a-a33d1fac5f70";
+} else {
+  constantVideoId = "0cf2ef67-b995-4dd3-bb24-f45e87df78f0";
+}
 
 export default function PlayerInterface() {
   const param = useParams();
@@ -44,7 +54,6 @@ export default function PlayerInterface() {
         currentVideoId={video.id}
         actionTimeStamps={video.action_timestamp as unknown as ActionTimeStamps}
       />
-      <HelpMenu />
     </section>
   );
 }
