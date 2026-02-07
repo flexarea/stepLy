@@ -18,7 +18,7 @@ let constantVideoId: string;
 if (env === "development") {
   constantVideoId = "69d28323-8282-42ec-ae2a-a33d1fac5f70";
 } else {
-  constantVideoId = "0cf2ef67-b995-4dd3-bb24-f45e87df78f0";
+  constantVideoId = "8bfb5eea-27a7-4011-98ea-bb00743a2e1a";
 }
 
 export default function PlayerInterface() {
