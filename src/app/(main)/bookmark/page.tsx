@@ -27,12 +27,15 @@ export default function Bookmark() {
   const router = useRouter();
 
   useEffect(() => {
-    if (!session) {
+    // Wait for session to finish loading
+    if (status === "loading") return;
+
+    if (status === "unauthenticated") {
       redirect("/login?callbackUrl=/bookmark");
-    } else {
+    } else if (session) {
       setSessionData(session);
     }
-  }, []);
+  }, [session, status]);
 
   useEffect(() => {
     async function fetchData() {

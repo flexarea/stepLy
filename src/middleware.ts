@@ -2,7 +2,10 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 export async function middleware(request: NextRequest) {
-  const sessionToken = request.cookies.get("next-auth.session-token");
+  // Check for both cookie names (dev and prod)
+  const sessionToken =
+    request.cookies.get("__Secure-next-auth.session-token") || // Production
+    request.cookies.get("next-auth.session-token");            // Development const sessionToken = request.cookies.get("next-auth.session-token");
 
   if (!sessionToken) {
     const loginUrl = new URL("/login", request.url);
