@@ -1,5 +1,5 @@
 import * as React from "react";
-import HelpMenu from "@/components/helper-menu";
+//import HelpMenu from "@/components/helper-menu";
 import "@/styles/globals.css";
 // !STARTERCONF This is for demo purposes, remove @/styles/colors.css import immediately
 import "@/styles/colors.css";
@@ -17,7 +17,7 @@ export default function MainLayout({
       <SearchProvider>
         <Header />
         {children}
-        <HelpMenu />
+        {/*<HelpMenu />*/}
       </SearchProvider>
     </main>
   );

@@ -22,6 +22,7 @@ export default function Header() {
           </div>
 
           {/* Center: Search bar */}
+
           <div className="flex-1 max-w-md mx-8">
             <SearchVideo />
           </div>
