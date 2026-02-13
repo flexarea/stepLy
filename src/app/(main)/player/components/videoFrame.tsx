@@ -100,9 +100,6 @@ export default function VideoFrame({
 
   return (
     <div className="py-3 max-h-[400px] max-w-3xl w-full">
-      {/*
-        TODO: add search query result
-      */}
       {isOpen && (
         <div
           className="flex flex-col items-center absolute left-[54%] w-[457px] h-[300px] bg-white/100 rounded-lg shadow-lg border z-50 -translate-x-1/2 overflow-auto"
