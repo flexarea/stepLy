@@ -51,3 +51,6 @@ spbase_setup.sh
 
 #video
 /public/videos
+
+#upload-log
+upload-log.json
