@@ -15,7 +15,7 @@ export default function Header() {
           <div className="flex items-center space-x-4">
             <Link href={"/player"}>
               <h1 className="text-2xl text-black font-bold tracking-tight">
-                stepLy
+                stepLy <span className="font-light text-sm">.beta</span>
               </h1>
             </Link>
             <FeedbackButton />
