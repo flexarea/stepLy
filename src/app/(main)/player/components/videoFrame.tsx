@@ -78,10 +78,14 @@ export default function VideoFrame({
   }, []);
 
   useEffect(() => {
-    if (searchQuery && searchQuery.trim()) {
+    if (!searchQuery?.trim()) return;
+
+    const timer = setTimeout(() => {
       setIsOpen(true);
       setFilteredVideo(handleSearch(videoDataArray, searchQuery));
-    }
+    }, 100)
+    return () => clearTimeout(timer)
+
   }, [searchQuery]);
 
   useEffect(() => {
