@@ -116,8 +116,6 @@ const ControlBar = ({
         <RotateCcw className="w-4 h-4" />
       </button>
 
-      {/*TODO: remove from bookmark when clicked again*/}
-
       {/*Bookmarks Logic*/}
       <button
         className="p-2 hover:bg-gray-100 rounded-full transition-colors duration-200"
