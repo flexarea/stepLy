@@ -17,11 +17,6 @@ export const getVideos = async () => {
   return data;
 };
 
-{
-  /*
-  TODO:Delete if not used
-*/
-}
 export const getBookmarkVideos = async (userId: string | undefined) => {
   if (!userId) {
     return {

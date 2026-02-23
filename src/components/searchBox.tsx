@@ -2,23 +2,26 @@
 
 import { useSearch } from "./providers/searchProvider";
 import { dbVideoData } from "../types/video";
-import { useState, useEffect, useRef } from "react";
-import { getVideos } from "@/lib/db/videos";
+import { useState, useEffect, useRef, Suspense } from "react";
 import { useRouter } from "next/navigation";
-import { clear } from "console";
 
-export default function SearchVideo() {
+interface SearchBoxProps {
+  data: dbVideoData[]; // route decides what to pass in
+}
+
+export default function SearchBox({ data }: SearchBoxProps) {
 
   const router = useRouter();
   const { searchQuery, setSearchQuery } = useSearch();
+
+
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const searchOutBoxRef = useRef<HTMLDivElement>(null);
 
   const [filteredVideoArray, setFilteredVideo] = useState<dbVideoData[]>([]);
-  const [videoDataArray, setVideoDataArray] = useState<any>([]);
 
   const handleResultClick = (videoObject: dbVideoData) => {
-    setSearchQuery("");
+    setSearchQuery("")
     setIsOpen(false);
     router.push(`/player/${videoObject.id}`);
   };
@@ -30,31 +33,36 @@ export default function SearchVideo() {
     return matchQuery;
   };
 
-  useEffect(() => {
-    async function fetchVideo() {
-      const videoData = await getVideos();
-      //console.log(videoData)
-      setVideoDataArray(videoData);
-    }
-    fetchVideo();
-  }, []);
 
   useEffect(() => {
-    if (searchQuery?.trim()) {
-      setIsOpen(true);
-      const time = setTimeout(() => {
-        setFilteredVideo(handleSearch(videoDataArray, searchQuery));
-      }, 300)
-
-      return () => clearTimeout(time)
-    } else {
-      // handle empty query
+    if (!searchQuery?.trim()) {
       setIsOpen(false)
       setFilteredVideo([])
+      return;
     }
-  }, [searchQuery]);
+    setIsOpen(true);
+    const time = setTimeout(() => {
+      setFilteredVideo(handleSearch(data, searchQuery));
+    }, 200)
 
-  if (!isOpen) return;
+    return () => clearTimeout(time)
+  }, [searchQuery, data]);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        searchOutBoxRef.current &&
+        !searchOutBoxRef.current.contains(event.target as Node)
+      ) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  if (!isOpen) return null;
 
   return (
     <div
@@ -77,3 +85,4 @@ export default function SearchVideo() {
     </div>
   );
 }
+
