@@ -3,13 +3,12 @@ const path = "/Users/esdras/Documents/projects/organizations/EXSOD/recorded_tuto
 export const recordingMetadata = [
   {
     pathName: path,
-    fileName: "holdForAuth.mp4",
-    videoTitle: "How to fix hold for authentication",
+    fileName: "MSAuthenticator.mp4",
+    videoTitle: "Install Microsoft Authentication",
     action_timestamp: {
-      5: "Search for Keychain",
-      11: "In the search field type middlebury",
-      15: "Select middcolor/middbw",
-      19: "Right click, select delete"
+      2: "Open Appstore",
+      6: "In the search field type Microsoft Authenticator",
+      21: "Install the official Microsoft Authenticator App",
     },
   }
 ];
